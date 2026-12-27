@@ -1,0 +1,14 @@
+{
+  "last_release": "2026-12-16.0",
+  "last_run": "2026-12-27T23:32:36.592104+00:00",
+  "theme": "buildings",
+  "type": "building",
+  "bbox": {
+    "xmin": 28.6,
+    "ymin": 41.012,
+    "xmax": 28.685,
+    "ymax": 41.088
+  },
+  "backend": "geojsonseq",
+  "output": "/home/runner/work/kirac-harita-zombie/kirac-harita-zombie/veri/ov_building.geojsonl"
+}

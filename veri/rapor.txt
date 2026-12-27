@@ -1,0 +1,11 @@
+building 24545
+building_part 18
+segment 14182
+place 17009
+land_use 1074
+land 83
+water 617
+infrastructure 2288
+division_area 66
+osm 28677
+arazi 30
