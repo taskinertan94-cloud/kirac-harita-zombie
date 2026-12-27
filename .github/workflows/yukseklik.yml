@@ -1,0 +1,51 @@
+name: Bina yukseklikleri ve 3B motor
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/yukseklik.yml']
+permissions:
+  contents: write
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p motor && cd /tmp && npm pack three@0.160.1 && tar xzf three-0.160.1.tgz && cp package/build/three.module.min.js package/LICENSE $GITHUB_WORKSPACE/motor/
+      - continue-on-error: true
+        run: |
+          pip install duckdb
+          timeout 1100 python3 - <<'P'
+          import urllib.request,re,duckdb,json
+          R=open('veri/yukseklik_rapor.txt','w')
+          def say(*a): print(*a,file=R,flush=True); print(*a,flush=True)
+          B='https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop/'
+          keys=[];tok=''
+          try:
+            for i in range(8):
+              u=B+'?list-type=2&prefix=tge-labs/globalbuildingatlas-lod1/'+(('&continuation-token='+urllib.parse.quote(tok,safe='')) if tok else '')
+              t=urllib.request.urlopen(u,timeout=60).read().decode()
+              keys+=re.findall(r'<Key>(.*?)</Key><.*?<Size>(\d+)</Size>',t)
+              m=re.search(r'<NextContinuationToken>(.*?)</',t)
+              if not m: break
+              tok=m.group(1)
+          except Exception as e: say('liste',e)
+          say(len(keys),keys[:12])
+          for k,s in keys:
+            if re.search('readme|licen',k,re.I): say(urllib.request.urlopen(B+k).read().decode()[:5000])
+          c=duckdb.connect(); c.execute('install httpfs;load httpfs;install spatial;load spatial')
+          pq=[k for k,s in keys if k.endswith('.parquet')]
+          tr=[k for k in pq if re.search(r'e025_n45|TUR|country_iso=TR|TR\b',k)] or pq[:1]
+          say('secilen',tr[:10])
+          say(c.execute(f"describe select * from read_parquet('{B+tr[0]}')").fetchall())
+          cols=[r[0] for r in c.execute(f"describe select * from read_parquet('{B+tr[0]}')").fetchall()]
+          if 'bbox' in cols:
+            fs=[B+k for k in tr]
+            c.execute(f"copy (select height, bbox.xmin x0,bbox.ymin y0,bbox.xmax x1,bbox.ymax y1 {', var' if 'var' in cols else ''} from read_parquet({fs}) where bbox.xmin>28.598 and bbox.xmax<28.688 and bbox.ymin>41.010 and bbox.ymax<41.090) to 'veri/yukseklik.csv' (header)")
+            say('satir',sum(1 for _ in open('veri/yukseklik.csv')))
+          P
+      - if: always()
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add motor veri && git commit -m 'Bina yükseklikleri ve 3B motor' && git push
