@@ -85,10 +85,88 @@ ok=np.where(sr<2)[0]; T=cKDTree(cen[ok])
 for i in np.where(sr==2)[0]:
     d,k=T.query(cen[i],12); k=k[(d<150)]
     hs[i]=np.median(hs[ok[k]]) if len(k)>2 else 7
+CL={'motorway':0,'trunk':1,'primary':2,'secondary':3,'tertiary':4,'residential':5,'unclassified':5,'living_street':5,'unknown':6,'service':6,'track':7,'pedestrian':8,'footway':9,'steps':9,'path':9,'cycleway':9}
+WD=[11.5,10.5,9.5,8.5,8,6.6,4.6,3.6,5,2]
+
+# --- binalari yoldan cek: once dar sokaklarin genisligi, sonra kaydir, kalani kes
+def yolpts(s): return np.array([xy(q) for q in s['geometry']['coordinates']])
+def flag(s,v): return any(v in f['values'] for f in s['properties'].get('road_flags') or [])
+osmR=np.ones((GH*2,GW*2),np.uint8)
+for i in range(nov):
+    if B[i]['src']=='osm': cv2.fillPoly(osmR,[px(r)*2 for r in B[i]['r']],0,shift=4)
+dO=cv2.distanceTransform(osmR,cv2.DIST_L2,5)/2; del osmR
+yol=np.zeros((GH*2,GW*2),np.uint8); orta=np.zeros_like(yol)
+for s in segs:
+    k=CL.get(s['properties'].get('class'))
+    if k is None: continue
+    w=6 if flag(s,'is_link') and k<4 else WD[k]; P=yolpts(s)
+    if k in(4,5,6,8):
+        d=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]; t=np.arange(0,d[-1]+1,2.); X=np.interp(t,d,P[:,0]);Z=np.interp(t,d,P[:,1])
+        g=(X>x0)&(X<x1-1)&(Z>z0)&(Z<z1-1)
+        if g.any():
+            v=dO[((Z[g]-z0)*2).astype(int),((X[g]-x0)*2).astype(int)]; v=v[v>1.2]
+            if len(v): w=max(min(w,2*np.percentile(v,12)-.4),{4:6,5:4,6:3.2,8:3}[k])
+    s['w']=round(w,1)
+    if k==9 or flag(s,'is_tunnel'): continue
+    q=[px(P)*2]
+    cv2.polylines(yol,q,False,1,max(1,int(round((w+.7)*2))),shift=4)
+    if not flag(s,'is_bridge'): cv2.polylines(orta,q,False,1,2,shift=4)
+del dO
+def maske(rs,pad):
+    a=[px(r)*2 for r in rs]; lo=np.maximum(a[0].min(0)//16-pad,0); hi=np.minimum(a[0].max(0)//16+pad+2,(GW*2,GH*2))
+    m=np.zeros((hi[1]-lo[1],hi[0]-lo[0]),np.uint8); cv2.fillPoly(m,[q-(lo*16).astype(np.int32) for q in a],1,shift=4); return m,lo,hi
+dolu=np.zeros((GH*2,GW*2),np.uint8)
+for b in B:
+    m,lo,hi=maske(b['r'],0); dolu[lo[1]:hi[1],lo[0]:hi[0]]+=np.minimum(m,255-dolu[lo[1]:hi[1],lo[0]:hi[0]])
+adim=sorted([(r,r*math.cos(a*math.pi/8),r*math.sin(a*math.pi/8)) for r in(1,2,3,4,5,6,7,8,10,12) for a in range(16)])
+def tasma():
+    n=c=0
+    for b in B:
+        if b.get('sil'): continue
+        m,lo,hi=maske(b['r'],0); o=int((m&yol[lo[1]:hi[1],lo[0]:hi[0]]).sum())
+        n+=o>max(6,min(.02*m.sum(),16)); c+=bool((m&orta[lo[1]:hi[1],lo[0]:hi[0]]).sum()>3)
+    return n,c
+print('ONCE yola tasan, yol ortasinda:',tasma())
+st_=C.Counter(); ek=[]
+genis=cv2.dilate(yol,np.ones((3,3),np.uint8))
+for gec in range(4):
+  for bi,b in enumerate(B):
+    if b.get('sil'): continue
+    m,lo,hi=maske(b['r'],0); A=int(m.sum()); o=int((m&yol[lo[1]:hi[1],lo[0]:hi[0]]).sum())
+    if A==0 or (o<=max(6,min(.02*A,16)) and (m&orta[lo[1]:hi[1],lo[0]:hi[0]]).sum()<=3): continue
+    P=14; yy,xx=np.nonzero(m); yy=yy+lo[1]; xx=xx+lo[0]
+    if len(yy)>4000: g=np.random.default_rng(1).choice(len(yy),4000,False); yy=yy[g];xx=xx[g]
+    n=len(yy); dolu[lo[1]:hi[1],lo[0]:hi[0]]-=m; f0=(dolu[yy,xx]>0).mean(); best=None
+    if o<.6*A and gec<2:
+        for r,dx,dz in adim:
+            Y=np.clip(yy+int(round(dz)),0,GH*2-1);X=np.clip(xx+int(round(dx)),0,GW*2-1)
+            if yol[Y,X].mean()<.012 and (dolu[Y,X]>0).mean()<=f0+.02: best=(dx/2,dz/2); break
+    if best: b['r']=[[(x+best[0],z+best[1]) for x,z in r] for r in b['r']]; st_['kaydir']+=1
+    else:
+        # yolu binadan cikar
+        a,lo2,hi2=maske(b['r'],2); q=a&(1-genis[lo2[1]:hi2[1],lo2[0]:hi2[0]]); q=cv2.morphologyEx(q,cv2.MORPH_OPEN,np.ones((5,5),np.uint8))
+        cs,_=cv2.findContours(q,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); ps=[]
+        for c in cs:
+            if cv2.contourArea(c)/4<max(16,.06*A/4): continue
+            c=cv2.approxPolyDP(c,1.2,True).reshape(-1,2)
+            if len(c)>2: ps.append([((x+lo2[0]+.5)/2+x0,(y+lo2[1]+.5)/2+z0) for x,y in c])
+        ps.sort(key=lambda r:-abs(area(r)))
+        if not ps: b['sil']=1; st_['cikar']+=1; continue
+        b['r']=[ps[0]]; st_['kes']+=1
+        for p2 in ps[1:4]: ek.append((bi,p2))
+    b['a']=abs(area(b['r'][0])); m,lo,hi=maske(b['r'],0); dolu[lo[1]:hi[1],lo[0]:hi[0]]+=np.minimum(m,1)
+for bi,r in ek:
+    n=dict(B[bi]); n['r']=[r]; n['a']=abs(area(r))
+    if n['cls']=='mosque': n['cls']=None;n['sub']='religious_ek'
+    B.append(n); hs=np.append(hs,hs[bi]); sr=np.append(sr,sr[bi])
+T_=[(maske(b['r'],0),b) for b in B if not b.get('sil')]
+print('yola 1 m2den fazla tasan',sum(int((m&yol[l[1]:h[1],l[0]:h[0]]).sum())>4*4 for (m,l,h),b in T_))
+print('islem',dict(st_),'parca',len(ek)); print('SONRA:',tasma())
+cen=np.array([np.mean(b['r'][0],0) for b in B])
 out=[]; cnt=C.Counter()
 for i,b in enumerate(B):
-    c=cen[i]; gx,gz=int(c[0]-x0),int(c[1]-z0); a=b['a']; cl=b['cls'];su=b['sub']; h=hs[i]
-    if a<6: continue
+    c=cen[i]; gx,gz=min(max(int(c[0]-x0),0),GW-1),min(max(int(c[1]-z0),0),GH-1); a=b['a']; cl=b['cls'];su=b['sub']; h=hs[i]
+    if a<6 or b.get('sil'): continue
     if cl=='mosque': t=3; h=max(h,8)
     elif su in('education','civic','medical') or cl in('school','hospital','university','kindergarten'): t=4
     elif su=='industrial' or cl in('industrial','warehouse') or (ind[gz,gx] and su!='residential' and a>150) or (a>900 and h<13 and su!='residential' and cl is None): t=1
@@ -108,8 +186,6 @@ print(cnt,len(out),'kaynak',C.Counter(o[2] for o in out),'yuk',np.percentile([o[
 dump=lambda p,a:open(p,'w').write('[\n'+',\n'.join(json.dumps(o,ensure_ascii=False,separators=(',',':')) for o in a)+'\n]')
 dump('site/binalar.json',out)
 # --- yollar
-CL={'motorway':0,'trunk':1,'primary':2,'secondary':3,'tertiary':4,'residential':5,'unclassified':5,'living_street':5,'unknown':6,'service':6,'track':7,'pedestrian':8,'footway':9,'steps':9,'path':9,'cycleway':9}
-WD=[11.5,10.5,9.5,8.5,8,6.6,4.6,3.6,5,2]
 R=[]
 for s in segs:
     p=s['properties']; k=CL.get(p.get('class'));
@@ -137,7 +213,7 @@ for s in segs:
             else:
                 if len(run)>1:
                     z=np.round(np.array(run)*10).astype(int)
-                    wd=6 if link and k<4 else WD[k]
+                    wd=s['w']
                     R.append([k,nm(p) or 0,fl,int(wd*10),[*map(int,z[0]),*map(int,np.diff(z,axis=0).ravel())]])
                 run=[]
 dump('site/yollar.json',R); print('yol',len(R),'isim',len({r[1] for r in R}))
