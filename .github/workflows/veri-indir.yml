@@ -1,0 +1,58 @@
+name: Kirac verisini indir
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/veri-indir.yml']
+permissions:
+  contents: write
+env:
+  BBOX: '28.600,41.012,28.685,41.088'
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install overturemaps
+      - name: Overture (bina, yol, yer, arazi)
+        run: |
+          mkdir -p veri; : > veri/rapor.txt
+          for t in building building_part segment place land_use land water infrastructure division_area; do
+            for n in 1 2 3; do
+              if timeout 400 overturemaps download --bbox=$BBOX -f geojsonseq --type=$t -o veri/ov_$t.geojsonl; then
+                echo "$t $(wc -l < veri/ov_$t.geojsonl)" >> veri/rapor.txt; break
+              else echo "$t deneme $n olmadi" >> veri/rapor.txt; rm -f veri/ov_$t.geojsonl; fi
+            done
+          done
+      - name: Guncel OpenStreetMap
+        continue-on-error: true
+        run: |
+          Q='[out:json][timeout:180];(nwr["building"](41.012,28.600,41.088,28.685);way["highway"](41.012,28.600,41.088,28.685);nwr["landuse"](41.012,28.600,41.088,28.685);nwr["leisure"](41.012,28.600,41.088,28.685);nwr["amenity"](41.012,28.600,41.088,28.685);nwr["shop"](41.012,28.600,41.088,28.685);rel["boundary"="administrative"](41.012,28.600,41.088,28.685);node["natural"="tree"](41.012,28.600,41.088,28.685);node["highway"](41.012,28.600,41.088,28.685););out body geom;'
+          for u in https://overpass-api.de/api/interpreter https://overpass.kumi.systems/api/interpreter; do
+            if curl -fsS -m 240 -A 'kirac-harita-zombie' --data-urlencode "data=$Q" "$u" -o veri/osm.json; then
+              echo "osm $(python3 -c "import json;print(len(json.load(open('veri/osm.json'))['elements']))")" >> veri/rapor.txt; break; fi
+            rm -f veri/osm.json; sleep 10
+          done
+      - name: Arazi yuksekligi
+        continue-on-error: true
+        run: |
+          python3 - <<'P'
+          import math,os,urllib.request
+          z=14; w,s,e,n=map(float,os.environ['BBOX'].split(','))
+          X=lambda l:int((l+180)/360*2**z)
+          Y=lambda a:int((1-math.asinh(math.tan(math.radians(a)))/math.pi)/2*2**z)
+          os.makedirs('veri/arazi',exist_ok=True); c=0
+          for x in range(X(w),X(e)+1):
+            for y in range(Y(n),Y(s)+1):
+              urllib.request.urlretrieve(f'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png',f'veri/arazi/{z}_{x}_{y}.png'); c+=1
+          open('veri/rapor.txt','a').write(f'arazi {c}\n')
+          P
+      - name: Kaydet
+        run: |
+          find veri -maxdepth 1 \( -name '*.geojsonl' -o -name '*.json' \) -exec gzip -9 -f {} +
+          ls -la veri; cat veri/rapor.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add veri && git commit -m 'Kıraç harita verisi' && git push
