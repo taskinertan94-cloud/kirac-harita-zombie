@@ -1,0 +1,96 @@
+923 [('tge-labs/globalbuildingatlas-lod1/README.md', '5349'), ('tge-labs/globalbuildingatlas-lod1/e000_n10_e005_n05.parquet', '1749925595'), ('tge-labs/globalbuildingatlas-lod1/e000_n15_e005_n10.parquet', '767834564'), ('tge-labs/globalbuildingatlas-lod1/e000_n20_e005_n15.parquet', '20981877'), ('tge-labs/globalbuildingatlas-lod1/e000_n25_e005_n20.parquet', '5641305'), ('tge-labs/globalbuildingatlas-lod1/e000_n30_e005_n25.parquet', '17523815'), ('tge-labs/globalbuildingatlas-lod1/e000_n35_e005_n30.parquet', '108087834'), ('tge-labs/globalbuildingatlas-lod1/e000_n40_e005_n35.parquet', '635441810'), ('tge-labs/globalbuildingatlas-lod1/e000_n45_e005_n40.parquet', '826918541'), ('tge-labs/globalbuildingatlas-lod1/e000_n50_e005_n45.parquet', '1553876493'), ('tge-labs/globalbuildingatlas-lod1/e000_n55_e005_n50.parquet', '1430025607'), ('tge-labs/globalbuildingatlas-lod1/e000_n60_e005_n55.parquet', '62993')]
+This repository contains the [GlobalBuildingAtlas](https://mediatum.ub.tum.de/1782307) (GBA) Level of Detail 1 (LoD1) building footprints dataset, converted from the original 922 GeoJSON files into Parquet format for improved performance and accessibility.
+
+## Dataset Overview
+
+The GlobalBuildingAtlas LoD1 dataset contains building footprints for approximately 2.75 billion buildings worldwide. This represents the most comprehensive global building dataset available, covering nearly all inhabited areas on Earth.
+
+The dataset combines multiple existing building footprint datasets with new footprints generated using open source deep learning models applied to Planet Labs satellite imagery.
+
+This Parquet version was converted from the original 922 GeoJSON files (1.1 TB) to improve performance and accessibility. For detailed information about the conversion process and technical analysis, see [Mark Litwintschik's comprehensive blog post](https://tech.marksblogg.com/building-footprints-gba.html).
+
+## Data Format
+
+The dataset is organized as Parquet files, each containing building footprint data with the following key attributes:
+
+- **Building footprints**: Vector polygons representing building outlines  
+- **Building heights**: Height information for each building  
+- **Geographic coordinates**: Precise location data  
+- **Metadata**: Additional building characteristics
+
+### Parquet Structure
+
+Each Parquet file contains:
+
+- Building geometry (polygons)  
+- Height attributes  
+- Spatial indexing for efficient querying  
+- Optimized columnar storage for fast analytics
+
+## Data Sources and Methodology
+
+The dataset combines multiple building footprint sources:
+
+1. **Google Open Buildings (2023)**: 1.62 billion buildings  
+2. **OpenStreetMap (2025)**: 490 million buildings  
+3. **Microsoft Building Footprints (2024)**: 432 million buildings  
+4. **TUM Deep Learning (ours2)**: 135 million buildings from Planet Labs satellite imagery  
+5. **3D Global Footprints**: 68 million buildings from previous research
+
+The TUM deep learning component uses open source computer vision models applied to Planet Labs satellite imagery. Planet Labs operates several constellations totaling hundreds of satellites in low Earth orbit, capturing images of the entire Earth's landmasses daily.
+
+## Data Limitations
+
+- **Temporal Accuracy**: No timestamps for AI-generated footprints  
+- **Data Conflicts**: Some footprints may conflict with newer OpenStreetMap data  
+- **Construction Areas**: Recent construction may not be captured  
+- **Validation**: Manual verification recommended for critical applications
+
+## Usage Recommendations
+
+- **Map Making**: Use as base layer with selective integration of newer OSM data  
+- **Construction Areas**: Prioritize latest OSM data for areas with recent development  
+- **Research**: Suitable for large-scale analysis and modeling  
+- **Applications**: Urban planning, disaster response, infrastructure analysis
+
+## Technical Specifications
+
+- **Coordinate System**: WGS84  
+- **File Format**: Parquet  
+- **Compression**: Optimized for fast querying  
+- **Spatial Indexing**: H3 and other spatial indices included  
+- **Total Size**: 210 GB (compressed from 1.1 TB original)
+
+## Data Quality Notes
+
+The dataset combines multiple data sources as detailed above. The TUM deep learning component (ours2) represents new building footprints generated from Planet Labs satellite imagery, while the other sources provide existing building data from various organizations.
+
+For areas with significant recent construction, consider using the latest OpenStreetMap data or Overture's building dataset, which prioritizes recent OSM updates.
+
+## Citation
+
+If you use this Parquet version of the dataset hosted on Source Cooperative, please cite both the original dataset and this hosted version:
+
+**Original Dataset:**
+
+```
+@misc{1782307, 
+  author = {Zhu, Xiao Xiang and Chen, Sining and Zhang, Fahong and Shi, Yilei and Wang, Yuanyuan}, 
+  title = {{GlobalBuildingAtlas: An Open Global and Complete Dataset of Building Polygons, Heights and LoD1 3D Models}}, 
+  type = {Dataset}, 
+  year = {2025}, 
+  type = {Forschungsdaten}, 
+  abstract = {GlobalBuildingAtlas is a dataset providing global and complete coverage of building polygons (GBA.Polygon), heights (GBA.Height) and Level of Detail 1 (LoD1) 3D building models (GBA.LoD1). It is the first open dataset to offer high quality, consistent, and complete building data in 2D and 3D at the individual building level on a global scale. The dataset is delivered in tiles of 5 degree by 5 degree, with GBA.Polygon and GBA.LoD1 in GeoJSON format, and GBA.Height in GeoTiff format. Details see https://github.com/zhu-xlab/GlobalBuildingAtlas.}, 
+  keywords = {Building Footprint; Building Height; 3D Building Models; Remote Sensing; Earth Observation; Deep Learning}, 
+  doi = {10.14459/2025mp1782307}
+}
+```
+
+**Source Cooperative Hosted Version:**
+
+```
+@misc{globalbuildingatlas_lod1_parquet,
+  title = {{GlobalBuild
+secilen ['tge-labs/globalbuildingatlas-lod1/e020_n50_e025_n45.parquet', 'tge-labs/globalbuildingatlas-lod1/e025_n45_e030_n40.parquet']
+[('source', 'VARCHAR', 'YES', None, None, None), ('id', 'VARCHAR', 'YES', None, None, None), ('height', 'DOUBLE', 'YES', None, None, None), ('var', 'DOUBLE', 'YES', None, None, None), ('region', 'VARCHAR', 'YES', None, None, None), ('bbox', 'STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)', 'YES', None, None, None), ('geometry', "GEOMETRY('OGC:CRS84')", 'YES', None, None, None)]
+satir 31501
