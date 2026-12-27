@@ -42,7 +42,7 @@ jobs:
           cols=[r[0] for r in c.execute(f"describe select * from read_parquet('{B+tr[0]}')").fetchall()]
           if 'bbox' in cols:
             fs=[B+k for k in tr]
-            c.execute(f"copy (select height, bbox.xmin x0,bbox.ymin y0,bbox.xmax x1,bbox.ymax y1 {', var' if 'var' in cols else ''} from read_parquet({fs}) where bbox.xmin>28.598 and bbox.xmax<28.688 and bbox.ymin>41.010 and bbox.ymax<41.090) to 'veri/yukseklik.csv' (header)")
+            c.execute(f"copy (select height, bbox.xmin x0,bbox.ymin y0,bbox.xmax x1,bbox.ymax y1, var, source, replace(ST_AsText(ST_ReducePrecision(geometry,0.000001)),',',';') g from read_parquet({fs}) where bbox.xmin>28.598 and bbox.xmax<28.688 and bbox.ymin>41.010 and bbox.ymax<41.090) to 'veri/yukseklik.csv' (header)")
             say('satir',sum(1 for _ in open('veri/yukseklik.csv')))
           P
       - if: always()
