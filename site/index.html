@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Kıraç 3B harita</title>
+<meta name="claude:search" content="Interactive 3D map of Kıraç, Esenyurt in Istanbul, with real building footprints, building heights, streets, neighbourhoods and terrain. Drag, pinch and rotate from above, or walk the streets at eye level with a joystick. Search streets, mosques, schools and parks, and tap a building for its details. Also: Kıraç 3D harita, 3B şehir modeli.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--b:#0b3f91;--r:#d3222a;--ink:#10203a;--p:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#b9d3e8;color:var(--ink);font:16px/1.45 Overpass,"Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+[hidden]{display:none!important}
+#top{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;pointer-events:none;z-index:3}
+#top>*{pointer-events:auto;max-width:460px}
+#ara{display:flex;background:var(--b);border-radius:8px;padding:4px;box-shadow:0 2px 10px #0b1d3a55}
+#ara b{color:#fff;font-weight:800;font-size:20px;padding:9px 12px 0 10px;line-height:1.2}
+#q{flex:1;height:44px;border:0;border-radius:5px;background:#fff;padding:2px 12px 0;font-size:16px;-webkit-user-select:text;user-select:text}
+#son{background:#fff;border-radius:8px;margin-top:6px;max-height:46vh;overflow:auto;box-shadow:0 2px 12px #0b1d3a55}
+#son button{display:flex;gap:10px;justify-content:space-between;width:100%;min-height:46px;padding:10px 14px;background:none;text-align:left;border-top:1px solid #dfe5ee}
+#son span{color:#53617a;font-size:14px;flex:none}#son p{margin:0;padding:14px}
+#et{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+#et i{position:absolute;left:0;top:0;font-style:normal;white-space:nowrap;will-change:transform;line-height:1.15}
+#et .m{font-weight:800;font-size:17px;color:#fff;text-shadow:0 0 4px #0b2a5e,0 0 4px #0b2a5e,0 1px 7px #0b2a5e}
+#et .s{font-weight:600;font-size:13px;color:#fff;background:var(--b);padding:4px 7px 2px;border-radius:3px}
+#et .n{font-weight:600;font-size:13px;background:#fff;padding:4px 7px 2px;border-radius:3px;border-bottom:3px solid var(--r)}
+#alt{position:fixed;left:0;right:0;bottom:0;padding:0 12px calc(env(safe-area-inset-bottom) + 12px);z-index:3;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:8px}
+#alt>*{pointer-events:auto}
+#bar{display:flex;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 12px #0b1d3a55;max-width:100%}
+#bar button{min-height:48px;padding:4px 15px 0;background:#fff;font-weight:600}
+#bar button[aria-pressed=true]{background:var(--b);color:#fff}
+#kart{background:#fff;border-radius:8px;width:100%;max-width:460px;box-shadow:0 2px 14px #0b1d3a66;padding:14px 16px;position:relative}
+#kart h2{margin:0 44px 2px 0;font-size:20px;line-height:1.2;font-weight:800}#kart p{margin:2px 0;color:#3b4a64}
+#kart b{color:var(--ink)}
+.x{position:absolute;right:6px;top:6px;width:44px;height:44px;background:none;font-size:26px;line-height:1}
+#bilgi{position:fixed;inset:0;z-index:5;background:#fff;overflow:auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 30px);-webkit-user-select:text;user-select:text}
+#bilgi>div{max-width:640px;margin:auto}#bilgi h1{font-size:34px;line-height:1.05;margin:0 48px 14px 0;font-weight:800}#bilgi h2{font-size:21px;margin:26px 0 6px}
+#bilgi .x{position:fixed;top:calc(env(safe-area-inset-top) + 8px);background:#fff;border-radius:8px}
+.sy{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 18px;margin:0 0 6px}.sy b{display:block;font-size:30px;line-height:1.1;font-weight:800;color:var(--b)}
+.gr{display:grid;grid-template-columns:52px 1fr;gap:6px 10px;align-items:center}.gr i{font-style:normal;background:var(--b);color:#fff;font-weight:600;padding:5px 8px 3px;border-radius:3px;white-space:nowrap}
+.gr i.k{background:none;color:var(--ink);padding-left:0}.ky{display:flex;gap:10px;align-items:center;margin:4px 0}.ky i{width:20px;height:20px;border-radius:3px;flex:none}
+#bilgi button.w{background:var(--b);color:#fff;font-weight:600;border-radius:6px;min-height:46px;padding:4px 16px 0;margin-top:8px}
+a{color:var(--b)}
+#yan{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 74px);display:grid;gap:8px;z-index:2}
+#yan button{width:46px;height:46px;border-radius:8px;background:#fff;box-shadow:0 2px 10px #0b1d3a44;display:grid;place-items:center;font-weight:800;font-size:22px}
+#joy{position:fixed;left:24px;bottom:calc(env(safe-area-inset-bottom) + 86px);width:120px;height:120px;border-radius:50%;background:#ffffff40;border:2px solid #ffffffb0;z-index:2;touch-action:none}
+#joy i{position:absolute;left:35px;top:35px;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 1px 6px #0006}
+#kos{position:fixed;right:24px;bottom:calc(env(safe-area-inset-bottom) + 100px);width:78px;height:78px;border-radius:50%;background:#ffffff40;border:2px solid #ffffffb0;color:#fff;font-weight:800;z-index:2;touch-action:none;text-shadow:0 1px 3px #000}
+#kos[aria-pressed=true]{background:var(--r)}
+#yuk{position:fixed;inset:0;z-index:9;background:var(--b);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:28px}
+#yuk h1{font-size:52px;line-height:1;margin:0;font-weight:800}#yuk p{margin:10px 0 22px;font-size:18px}
+#yuk div{height:8px;background:#ffffff33;border-radius:4px;max-width:420px}#yuk div i{display:block;height:100%;width:3%;background:#fff;border-radius:4px}
+#yuk small{margin-top:10px;font-size:15px}
+</style></head><body>
+<div id="yuk"><h1>Kıraç</h1><p>Gerçek sokakları ve binalarıyla 3B harita</p><div><i id="yb"></i></div><small id="yt">Harita verisi iniyor</small></div>
+<canvas id="c"></canvas><div id="et"></div>
+<div id="top"><div id="ara"><b>Kıraç</b><input id="q" type="search" placeholder="Sokak, cami, okul, park ara" autocomplete="off" aria-label="Haritada ara"></div><div id="son" hidden></div></div>
+<div id="yan"><button id="pus" aria-label="Kuzeye çevir"><svg width="26" height="26" viewBox="-13 -13 26 26"><path d="M0-11 5 0H-5z" fill="#d3222a"/><path d="M0 11 5 0H-5z" fill="#9aa6b8"/></svg></button><button id="zi" aria-label="Yaklaş">+</button><button id="zo" aria-label="Uzaklaş">−</button></div>
+<div id="joy" hidden><i></i></div><button id="kos" hidden aria-pressed="false">Koş</button>
+<div id="alt"><div id="kart" hidden></div><div id="bar"><button id="mh" aria-pressed="true">Yukarıdan bak</button><button id="my" aria-pressed="false">Sokakta yürü</button><button id="mb">Bilgi</button></div></div>
+<div id="bilgi" hidden><div><button class="x" aria-label="Kapat">×</button>
+<h1>Kıraç ve çevresi</h1><div class="sy" id="sy"></div>
+<h2>Kıraç nasıl büyüdü</h2><p>Kıraç 1990'da bir köydü. 1994'te belediye oldu, 2008'de Esenyurt'a katıldı.</p>
+<div class="gr"><b>1990</b><i class="k">2.239 kişi</i><b>2000</b><i style="width:42%">24.217 kişi</i><b>2007</b><i>63.293 kişi</i></div>
+<p>Kaynak: <a href="https://dergipark.org.tr/tr/download/article-file/671726">Esenyurt'ta nüfusun gelişimi (DergiPark, TÜİK sayımları)</a>. Belediye yılı: <a href="http://www.uctepeinsaat.com/tr/kirac.asp">Üçtepe İnşaat</a>.</p>
+<h2>Neresi gerçek, neresi temsili</h2>
+<p>Sokakların yeri ve adı, binaların yeri ve taban şekli, arazinin eğimi gerçek veriden geliyor. Cephe renkleri, pencereler, balkonlar, çatılar, park etmiş arabalar ve parklardaki ağaçların çoğu temsilidir.</p>
+<p>Uydudan ölçülen yükseklikler birkaç metre şaşabilir. Uydu ölçümü ağırlıkla 2019 tarihlidir, yeni yapılan ya da yıkılan binalar eksik olabilir.</p>
+<div class="ky"><i style="background:#1f9d57"></i><span id="k0"></span></div><div class="ky"><i style="background:#2f74d8"></i><span id="k1"></span></div><div class="ky"><i style="background:#ef8a1d"></i><span id="k2"></span></div>
+<button class="w" id="src">Binaları bu renklerle göster</button>
+<h2>Veri kaynakları</h2>
+<p>© OpenStreetMap katkıcıları ve Microsoft bina verisi, <a href="https://overturemaps.org">Overture Maps</a> aracılığıyla (ODbL). Bina yükseklikleri: <a href="https://github.com/zhu-xlab/GlobalBuildingAtlas">GlobalBuildingAtlas, TU Münih</a> (CC BY-NC 4.0, ticari kullanıma kapalı). Arazi: Mapzen Terrain Tiles.</p>
+</div></div>
+<script type="module" src="harita.js"></script>
+</body></html>

@@ -1,1 +1,9 @@
-# kirac-harita-zombie
+# Kıraç 3B harita (zombi oyunu için)
+
+Kıraç, Esenyurt'un gerçek sokak, bina ve arazi verisiyle kurulmuş 3B haritası.
+
+- `site/`: çalışan harita (index.html, harita.js, veri dosyaları)
+- `araclar/hazirla.py`: ham veriyi haritanın kullandığı dosyalara çevirir
+- `veri/`: ham veri. `.github/workflows` içindeki görevler indirir
+
+Kaynaklar: OpenStreetMap ve Microsoft (Overture Maps, ODbL), GlobalBuildingAtlas TU Münih (CC BY-NC 4.0, ticari kullanıma kapalı), Mapzen Terrain Tiles. 3B motor: three.js (MIT).
