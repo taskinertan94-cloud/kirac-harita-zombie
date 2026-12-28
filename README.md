@@ -12,4 +12,6 @@ Kaynaklar: OpenStreetMap ve Microsoft (Overture Maps, ODbL), GlobalBuildingAtlas
 
 - `site/surus.js`: araba modeli, sürüş fiziği, çarpışma, kamera, ses
 - `site/kargo.js`: vardiya, paketler, yol tarifi, mini harita, büyük harita, geliştirmeler
+- `site/trafik.js`: trafik, sollama, rakip kuryeler
+- `site/araclar.js`: Doblo, motosiklet, kamyonet ve trafik arabalarının modelleri
 - `araclar/araba.py`: araba modelini ve ses kayıtlarını hazırlar (sesler BigSoundBank, CC0)

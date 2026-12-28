@@ -25,6 +25,7 @@ def esitle(x,h):  # ses duzeyi dalgalanmasini azaltir
     e=np.sqrt(gaussian_filter1d(x**2,SR*.12)); return x/(e+.02)*h
 def yaz(ad,x,tepe=.85):
     x=x/np.abs(x).max()*tepe; w=wave.open(f'site/araba/{ad}.wav','wb'); w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype('<i2').tobytes());w.close(); print(ad,round(len(x)/SR,2),'sn')
+f2=lambda x:x*np.minimum(1,np.minimum(np.arange(len(x))/(.05*SR),(len(x)-np.arange(len(x)))/(.6*SR)))
 if __name__=='__main__':
     a,b,c=rd('ses/1145.mp3'),rd('ses/1146.mp3'),rd('ses/1147.mp3')
     yaz('rolanti',dongu(esitle(a[int(6*SR):int(14*SR)],.2),5,.3,28.5))
@@ -44,11 +45,29 @@ if __name__=='__main__':
     out=[]; bl=b''
     for q in np.argsort(-np.bincount(L)):
         t=I[L==q]; v,inv=np.unique(t.ravel(),return_inverse=True); p=P[v]; o=np.zeros(3) if len(out)==0 else (p.min(0)+p.max(0))/2; g=(p-o)*32000/.5
-        e=dict(o=o.tolist(),v=len(v),i=len(inv)); 
+        e=dict(ad='govde' if len(out)==0 else 'teker',o=o.tolist(),v=len(v),i=len(inv)); 
         for ad,arr in(('p',np.round(g).astype('<i2')),('n',np.round(N[v]*32767).astype('<i2')),('u',np.round(np.clip(U[v],0,1)*65535).astype('<u2')),('x',inv.astype('<u2'))):
             e[ad]=len(bl); b2=arr.tobytes(); bl+=b2+b'\0'*(-len(b2)%4)
         out.append(e); print(o.round(3),len(v),len(t))
+    c0=P[I].mean(1); nn=N[I].mean(1)
+    def parca(ad,sec,uv=None):
+        global bl
+        t=I[sec]; v,inv=np.unique(t.ravel(),return_inverse=True); e=dict(ad=ad,o=[0,0,0],v=len(v),i=len(inv)); uu=np.clip(U[v] if uv is None else uv(P[v]),0,1)
+        for k,arr in(('p',np.round(P[v]*64000).astype('<i2')),('n',np.round(N[v]*32767).astype('<i2')),('u',np.round(uu*65535).astype('<u2')),('x',inv.astype('<u2'))):
+            e[k]=len(bl); b2=arr.tobytes(); bl+=b2+b'\0'*(-len(b2)%4)
+        out.append(e); print(ad,len(v),len(t))
+    gv=L==np.argmax(np.bincount(L)); parca('kabin',gv&(c0[:,0]>-.03))
+    X0,X1,Y0,Y1=-.435,-.045,.165,.335; yan=(abs(nn[:,2])>.6)&(c0[:,0]>X0)&(c0[:,0]<X1)&(c0[:,1]>Y0)&(c0[:,1]<Y1)&(abs(c0[:,2])>.14)
+    f=lambda p:np.c_[(p[:,0]-X0)/(X1-X0),(Y1-p[:,1])/(Y1-Y0)]
+    parca('yazi',gv&yan&(c0[:,2]>0),f); parca('yazi',gv&yan&(c0[:,2]<0),lambda p:np.c_[1-f(p)[:,0],f(p)[:,1]])
     q=np.round(P/.022).astype(int); _,ix,inv=np.unique(q,axis=0,return_index=True,return_inverse=True); inv=inv.ravel(); t=inv[I]; t=t[(t[:,0]!=t[:,1])&(t[:,1]!=t[:,2])&(t[:,0]!=t[:,2])]; t=np.unique(np.sort(t,1),axis=0)
-    c=np.array([P[inv==k].mean(0) for k in range(len(ix))]); e=dict(o=[0,0,0],v=len(c),i=t.size,golge=1); e['p']=len(bl); b2=np.round(c*64000).astype('<i2').tobytes(); bl+=b2+b'\0'*(-len(b2)%4); e['x']=len(bl); b2=t.astype('<u2').tobytes(); bl+=b2+b'\0'*(-len(b2)%4); out.append(e); print('golge ucgen',len(t))
+    c=np.array([P[inv==k].mean(0) for k in range(len(ix))]); e=dict(ad='golge',o=[0,0,0],v=len(c),i=t.size,golge=1); e['p']=len(bl); b2=np.round(c*64000).astype('<i2').tobytes(); bl+=b2+b'\0'*(-len(b2)%4); e['x']=len(bl); b2=t.astype('<u2').tobytes(); bl+=b2+b'\0'*(-len(b2)%4); out.append(e); print('golge ucgen',len(t))
     h=json.dumps(out).encode(); h+=b' '*(-len(h)%4); open('site/araba/araba.bin','wb').write(np.uint32(len(h)).tobytes()+h+bl)
     for k,ad,s,q in((0,'renk',2048,88),(1,'metal',1024,82),(2,'yuzey',1024,88)): cv2.imwrite(f'site/araba/{ad}.jpg',cv2.resize(cv2.imread(f'/tmp/car/t{k}.png'),(s,s),interpolation=cv2.INTER_AREA),[1,q])
+
+    T=cv2.imread('/tmp/car/t0.png'); h,w=T.shape[:2]; lg=(abs(nn[:,2])>.7)&(c0[:,0]>-.45)&(c0[:,0]<-.03)&(c0[:,1]>.145)&(c0[:,1]<.345)&(abs(c0[:,2])>.14); m=np.zeros((h,w),np.uint8)
+    for t in I[lg]: cv2.fillConvexPoly(m,np.round(U[t]*[w,h]).astype(np.int32),255)
+    m=cv2.dilate(m,np.ones((25,25),np.uint8)); hv=cv2.cvtColor(T,cv2.COLOR_BGR2HSV); q=((m>0)&(hv[...,1]>22)).astype(np.uint8); q=cv2.dilate(q,np.ones((9,9),np.uint8))&(m>0); T[q>0]=(241,241,241); yz=cv2.imread('/tmp/car/t2.png'); yz=cv2.resize(yz,(w,h)); yz[cv2.dilate(q,np.ones((7,7),np.uint8))>0]=(255,128,128); cv2.imwrite('site/araba/yuzey.jpg',cv2.resize(yz,(1024,1024),interpolation=cv2.INTER_AREA),[1,88]); cv2.imwrite('site/araba/temiz.jpg',T,[1,88])
+    # motosiklet
+    a,b=rd('ses/0884.mp3'),rd('ses/0603.mp3'); y,F=duzle(a[int(36.8*SR):int(41.5*SR)],16,32,22); print('mrol',F.min(),F.max(),len(y)/SR); yaz('mrol',dongu(esitle(y,.2)[int(.1*SR):],2.6,.3,22))
+    y,F=duzle(b[int(2.75*SR):int(4.3*SR)],72,125,100); print('mhiz',F.min(),F.max(),len(y)/SR); yaz('mhiz',dongu(esitle(y,.2)[int(.05*SR):],1.05,.15,100)); yaz('mcal',f2(a[int(1.9*SR):int(4.2*SR)]))

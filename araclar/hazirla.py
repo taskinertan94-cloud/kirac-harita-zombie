@@ -86,7 +86,7 @@ for i in np.where(sr==2)[0]:
     d,k=T.query(cen[i],12); k=k[(d<150)]
     hs[i]=np.median(hs[ok[k]]) if len(k)>2 else 7
 CL={'motorway':0,'trunk':1,'primary':2,'secondary':3,'tertiary':4,'residential':5,'unclassified':5,'living_street':5,'unknown':6,'service':6,'track':7,'pedestrian':8,'footway':9,'steps':9,'path':9,'cycleway':9}
-WD=[11.5,10.5,9.5,8.5,8,6.6,4.6,3.6,5,2]
+WD=[12.5,12,11.5,11,10.5,8,5.6,3.6,5,2]
 
 # --- binalari yoldan cek: once dar sokaklarin genisligi, sonra kaydir, kalani kes
 def yolpts(s): return np.array([xy(q) for q in s['geometry']['coordinates']])
@@ -99,13 +99,13 @@ yol=np.zeros((GH*2,GW*2),np.uint8); orta=np.zeros_like(yol)
 for s in segs:
     k=CL.get(s['properties'].get('class'))
     if k is None: continue
-    w=6 if flag(s,'is_link') and k<4 else WD[k]; P=yolpts(s)
+    w=7 if flag(s,'is_link') and k<4 else WD[k]; P=yolpts(s)
     if k in(4,5,6,8):
         d=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]; t=np.arange(0,d[-1]+1,2.); X=np.interp(t,d,P[:,0]);Z=np.interp(t,d,P[:,1])
         g=(X>x0)&(X<x1-1)&(Z>z0)&(Z<z1-1)
         if g.any():
             v=dO[((Z[g]-z0)*2).astype(int),((X[g]-x0)*2).astype(int)]; v=v[v>1.2]
-            if len(v): w=max(min(w,2*np.percentile(v,12)-.4),{4:6,5:4,6:3.2,8:3}[k])
+            if len(v): w=max(min(w,2*np.percentile(v,12)-.4),{4:8.6,5:5.6,6:4.2,8:3}[k])
     s['w']=round(w,1)
     if k==9 or flag(s,'is_tunnel'): continue
     q=[px(P)*2]
