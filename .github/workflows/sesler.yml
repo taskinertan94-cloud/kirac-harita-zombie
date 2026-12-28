@@ -13,7 +13,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p ses; : > ses/rapor.txt
-          for id in 1145 1146 1147 0967 0500 2368 2369 2370 2371; do
+          M=$(curl -sL -A 'Mozilla/5.0' 'https://bigsoundbank.com/search?q=motorcycle' https://bigsoundbank.com/motorcycle-s0281.html | grep -oE '[a-z0-9-]*(motorcycle|motocross|scooter)[a-z0-9-]*-s[0-9]{4}' | sort -u); echo "$M" >> ses/rapor.txt
+          for id in 0281 0603 $(echo "$M" | grep -i starting | grep -oE '[0-9]{4}$'); do
             for e in wav mp3; do
               if curl -fsSL -m 90 -A 'Mozilla/5.0' "https://bigsoundbank.com/UPLOAD/$e/$id.$e" -o ses/$id.$e && file ses/$id.$e | grep -qiE 'audio|MPEG|RIFF'; then echo "$id.$e $(file -b ses/$id.$e)" >> ses/rapor.txt; break; else echo "$id.$e yok" >> ses/rapor.txt; rm -f ses/$id.$e; fi
             done
