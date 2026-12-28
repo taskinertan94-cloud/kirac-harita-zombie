@@ -1,0 +1,29 @@
+name: HDRI, dokular ve Blender esyalari
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/gorsel.yml','araclar/blender_esya.py']
+permissions:
+  contents: write
+jobs:
+  yap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - continue-on-error: true
+        run: |
+          mkdir -p gorsel; : > gorsel/rapor.txt; D=https://dl.polyhaven.org/file/ph-assets; A='kirac-harita-zombie'
+          al(){ [ -f "$2" ] && return 0; if curl -fsSL -m 120 -A $A "$1" -o "$2"; then echo "tamam $2 $(stat -c%s $2)" >> gorsel/rapor.txt; else rm -f "$2"; echo "yok $2" >> gorsel/rapor.txt; return 1; fi; }
+          for h in kloofendal_48d_partly_cloudy_puresky kloofendal_43d_clear_puresky belfast_sunset_puresky industrial_sunset_puresky overcast_soil_puresky kloofendal_overcast_puresky table_mountain_2_puresky; do al $D/HDRIs/hdr/2k/${h}_2k.hdr gorsel/$h.hdr || true; done
+          for t in asphalt_02 asphalt_04 aerial_asphalt_01 plastered_wall painted_plaster_wall beige_wall_001 corrugated_iron_02 corrugated_iron box_profile_metal_sheet clay_roof_tiles_02 roof_09 roof_07 leafy_grass sparse_grass aerial_grass_rock concrete_pavement pavement_02 pavement_03 brick_pavement_02; do
+            al $D/Textures/jpg/1k/$t/${t}_diff_1k.jpg gorsel/${t}_d.jpg && { al $D/Textures/jpg/1k/$t/${t}_nor_gl_1k.jpg gorsel/${t}_n.jpg || rm -f gorsel/${t}_d.jpg; } || true; done
+      - continue-on-error: true
+        run: |
+          pip install "bpy==4.2.0" --extra-index-url https://download.blender.org/pypi/ || pip install bpy --extra-index-url https://download.blender.org/pypi/
+          python araclar/blender_esya.py -- esya 2>&1 | tail -30 | tee esya_rapor.txt; mkdir -p esya; mv esya_rapor.txt esya/rapor.txt
+      - run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add gorsel esya && git commit -m 'HDRI, dokular ve Blender eşyaları' && git pull --rebase && git push
