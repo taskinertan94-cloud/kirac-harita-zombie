@@ -15,3 +15,9 @@ Kaynaklar: OpenStreetMap ve Microsoft (Overture Maps, ODbL), GlobalBuildingAtlas
 - `site/trafik.js`: trafik, sollama, rakip kuryeler
 - `site/araclar.js`: Doblo, motosiklet, kamyonet ve trafik arabalarının modelleri
 - `araclar/araba.py`: araba modelini ve ses kayıtlarını hazırlar (sesler BigSoundBank, CC0)
+- `araclar/blender_esya.py`: sokak eşyalarını Blender'da modeller (`esya/esya.blend` Blender ile açılır)
+- `araclar/gorsel.py`: HDRI gökyüzü ve yüzey dokularını hazırlar (Poly Haven, CC0)
+
+## Yayınlama (Cloudflare)
+
+`wrangler.jsonc` hazır, `site` klasörü olduğu gibi yayınlanır. Derleme komutu yok, dağıtım komutu `npx wrangler deploy`.

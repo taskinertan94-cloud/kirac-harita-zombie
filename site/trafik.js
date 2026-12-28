@@ -3,9 +3,9 @@ import * as T from './three.js';
 const{min,max,abs,sin,cos,PI,hypot,floor,atan2,sqrt}=Math,clamp=(v,a,b)=>v<a?a:v>b?b:v,sar=a=>a-2*PI*Math.round(a/(2*PI)),rs=Math.random;
 export function trafikKur({S,GR,GY,surus,ag,enYakinYol,yer,zeminY,rota,tut,adet=22}){
 const{NX,NZ,KM}=ag,A=surus.a,RK=['#e9e9e6','#dfe0df','#9ea3a8','#54585d','#23262a','#b9bdc2','#7c1f22','#27466f','#e4e0d4','#6d7f6a'].map(c=>new T.Color(c));
-const om=new T.MeshStandardMaterial({vertexColors:true,envMap:GR.env,envMapIntensity:.75,roughness:.38,metalness:.15});om.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <color_vertex>','vColor=color;\n#ifdef USE_INSTANCING_COLOR\nif(min(color.r,min(color.g,color.b))>.999)vColor*=instanceColor;\n#endif')};
+const om=new T.MeshStandardMaterial({vertexColors:true,envMapIntensity:.75,roughness:.38,metalness:.15});om.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <color_vertex>','vColor=color;\n#ifdef USE_INSTANCING_COLOR\nif(min(color.r,min(color.g,color.b))>.999)vColor*=instanceColor;\n#endif')};
 const IM=GR.OTO.map(g=>{const m=new T.InstancedMesh(g,om,adet),s=new T.InstancedMesh(g,GR.gm,adet);m.frustumCulled=s.frustumCulled=false;m.renderOrder=6;s.renderOrder=4;m.receiveShadow=true;m.setColorAt(0,RK[0]);m.count=s.count=0;S.add(m,s);return{m,s}});
-const PJ=new T.Matrix4,M=new T.Matrix4,E=new T.Euler,Q=new T.Quaternion,P=new T.Vector3,B=new T.Vector3(1,1,1),lx=GY.x/GY.y,lz=GY.z/GY.y;
+const PJ=new T.Matrix4,M=new T.Matrix4,E=new T.Euler,Q=new T.Quaternion,P=new T.Vector3,B=new T.Vector3(1,1,1);
 const C=[],RV=[];// trafik, rakip
 const minib=['#f4f4f2','#9fb4c4'].map(c=>{const o=GR.kur('doblo',{renk:c});o.g.visible=false;S.add(o.g);return{o,bos:true}});
 const ofs=(y,ser)=>y.ty?(y.w>7?(ser?1:-1)*y.w*.22:0):max(.9,min(y.w*.25,2.7));
@@ -24,7 +24,7 @@ if(eng===A&&d.bek>2.4&&!d.kor){d.kor=1;surus.korna()}if(d.bek>(eng===A?9:4)){d.g
 if(d.ky>0){d.ky-=dt;hv=max(hv,4.5)}d.kay+=((d.ky>0?-3:0)-d.kay)*min(1,dt*1.6);d.gec-=dt;if(d.dur>0){d.dur-=dt;hv=0}
 d.v+=clamp(hv-d.v,-8*dt,2.6*dt);if(d.v<.02&&hv<.1)d.v=0;const t=Y[0],e=sar(atan2(-(t.x-fz*d.kay-d.x),-(t.z+fx*d.kay-d.z))-d.a),w=clamp(e*3.2,-1,1)*max(d.v,.0)/3.9;d.a+=clamp(w,-1.5,1.5)*dt;d.x-=sin(d.a)*d.v*dt;d.z-=cos(d.a)*d.v*dt;d.yt=clamp(e,-.5,.5);d.sp=(d.sp||0)+d.v*dt/.29;return true}
 const yuks=d=>{const fx=-sin(d.a)*1.4,fz=-cos(d.a)*1.4,k=d.yol[0]&&d.yol[0].y&&d.yol[0].y.hf,h=k?(x,z)=>zeminY(x,z,d.y+.5):(x,z)=>yer(x,z)+.08,o=h(d.x+fx,d.z+fz),a=h(d.x-fx,d.z-fz);d.y=(o+a)/2;d.pt=atan2(o-a,2.8)};
-const mats=(d,i)=>{E.set(d.pt,d.a+PI/2,0,'YXZ');M.makeRotationFromEuler(E.set(0,d.a,0));Q.setFromEuler(E.set(d.pt,d.a,0,'YXZ'));M.compose(P.set(d.x,d.y-.03,d.z),Q,B).multiply(D90);const I=IM[d.tip];I.m.setMatrixAt(i,M);I.m.setColorAt(i,d.renk);PJ.set(1,-lx,0,lx*(d.y),0,.004,0,d.y+.012,0,-lz,1,lz*(d.y),0,0,0,1);I.s.setMatrixAt(i,PJ.multiply(M))},D90=new T.Matrix4().makeRotationY(PI/2);
+const mats=(d,i)=>{E.set(d.pt,d.a+PI/2,0,'YXZ');M.makeRotationFromEuler(E.set(0,d.a,0));Q.setFromEuler(E.set(d.pt,d.a,0,'YXZ'));M.compose(P.set(d.x,d.y-.03,d.z),Q,B).multiply(D90);const I=IM[d.tip];I.m.setMatrixAt(i,M);I.m.setColorAt(i,d.renk);const lx=GY.x/GY.y,lz=GY.z/GY.y;PJ.set(1,-lx,0,lx*(d.y),0,.004,0,d.y+.012,0,-lz,1,lz*(d.y),0,0,0,1);I.s.setMatrixAt(i,PJ.multiply(M))},D90=new T.Matrix4().makeRotationY(PI/2);
 const nesne=(d,o)=>{o.g.position.set(d.x,d.y-.03,d.z);o.g.rotation.set(d.pt,d.a,0);for(const k of o.TK){k.d.rotation.y=k.on?d.yt||0:0;k.m.rotation.z=-(d.sp||0)}};
 // oyuncuyla temas
 function temas(a,t){let c=0;for(const d of[...C,...RV]){if(hypot(d.x-a.x,d.z-a.z)>6.5||abs(d.y-a.y)>3)continue;for(const u of t.on)for(const w of[1.25,0,-1.25]){const X=a.x-sin(a.a)*u,Z=a.z-cos(a.a)*u,x=d.x-sin(d.a)*w,z=d.z-cos(d.a)*w,dx=X-x,dz=Z-z,L=hypot(dx,dz)||.01,p=t.R+.84-L;if(p<=0)continue;const nx=dx/L,nz=dz/L;a.x+=nx*p*.6;a.z+=nz*p*.6;d.x-=nx*p*.4;d.z-=nz*p*.4;const vr=-((-sin(a.a)*a.v+sin(d.a)*d.v)*nx+(-cos(a.a)*a.v+cos(d.a)*d.v)*nz);if(vr>0){c=max(c,vr);const k=-sin(a.a)*nx-cos(a.a)*nz;a.v-=a.v*k*k*.55;a.a+=clamp((-cos(a.a)*u*nx+sin(a.a)*u*nz)*.02*vr,-.05,.05);if(vr>1.5){d.dur=1.6;d.v*=.4;d.ky=0}}}}return c}

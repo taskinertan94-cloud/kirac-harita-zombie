@@ -4,6 +4,14 @@
 <meta name="claude:search" content="Interactive 3D map of Kıraç, Esenyurt in Istanbul with real streets, buildings and terrain, plus a cargo delivery driving game on it. Drive a white van with gas, brake and steering buttons, follow turn-by-turn navigation and a mini map, deliver parcels on time, earn money and upgrade the van. You can also explore from above, walk the streets and search places. Also: kargo simülasyonu, araba sürme oyunu, delivery simulator, GTA-like city driving.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <link rel="preload" as="image" href="kapak.jpg">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="simge-180.png">
+<link rel="icon" type="image/png" href="simge-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kıraç Kargo">
+<meta name="theme-color" content="#1c2333">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light;--b:#0b3f91;--r:#d3222a;--ink:#10203a;--p:#fff}
@@ -64,7 +72,7 @@ a{color:var(--b)}
 .bl,.lig{list-style:none;margin:0;padding:0}.bl li,.lig li{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 44px;gap:10px;align-items:center;padding:5px 0 3px}.bl i,.lig i{height:10px;background:#e3e8f0;border-radius:5px;overflow:hidden;display:block}.bl u,.lig u{display:block;height:100%}.bl b{text-align:right}.lig{margin-top:8px}.lig li{grid-template-columns:20px minmax(0,1.4fr) 1fr 44px;padding:8px 8px 6px;border-radius:7px}.lig li b{font-weight:800}.lig em{font-style:normal;font-weight:800;text-align:right}.lig .ben{background:#fbe9ea;font-weight:800}.lgs{background:#fff3d6;border-radius:8px;padding:9px 12px 7px}
 #ykt{height:7px;border-radius:4px;background:#cdd5e0;overflow:hidden}#ykt i{display:block;height:100%}
 #sag2>div:nth-child(3){display:flex;gap:7px}#skm,#smn{width:46px;height:46px;border-radius:9px;background:#fffffff0;padding:0;box-shadow:0 2px 8px #0004}#skm svg,#smn svg{width:25px;fill:var(--ink);display:block;margin:auto}
-#sbt{display:grid;gap:1px;border-radius:9px;overflow:hidden;box-shadow:0 2px 12px #0006;width:148px}#sbt button{min-height:46px;padding:4px 12px 0;background:#fff;font-weight:600;font-size:15px;text-align:left}#sss[aria-pressed=false]{text-decoration:line-through;color:#7b8494}
+#sbt{display:grid;gap:1px;border-radius:9px;overflow:hidden;box-shadow:0 2px 12px #0006;width:148px}#sbt button{min-height:46px;padding:4px 12px 0;background:#fff;font-weight:600;font-size:15px;text-align:left}#sss[aria-pressed=false],#sbl[aria-pressed=false]{text-decoration:line-through;color:#7b8494}
 #msj{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:max-content;max-width:min(84%,420px);background:#10203ae8;color:#fff;font-weight:600;border-radius:8px;padding:10px 16px 8px;text-align:center}
 #hz{position:absolute;right:var(--sr);bottom:calc(var(--sb) + 138px);text-align:right;color:#fff;text-shadow:0 1px 6px #000a;line-height:1}#hz b{font-size:46px;font-weight:800;font-variant-numeric:tabular-nums}#hz span{font-size:15px;font-weight:600;margin-left:4px}#hz i{font-style:normal;background:#fff;color:var(--ink);border-radius:4px;padding:3px 7px 1px;margin-left:4px;text-shadow:none}
 #kpanel{position:fixed;inset:0;z-index:4;background:#0b1d3a99;overflow:auto;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 14px)}#kpanel>div{background:#fff;border-radius:12px;padding:20px;width:100%;max-width:430px}#kpanel h2{margin:0;font-size:34px;line-height:1.05;font-weight:800}#kpanel p{margin:8px 0 0;color:#3b4a64}
@@ -88,7 +96,8 @@ a{color:var(--b)}
 #yb0 div{height:clamp(9px,1.5vw,16px);border:2px solid #fff;border-radius:20px;background:#0b1220b0;overflow:hidden;box-shadow:0 0 14px #2f8cffb0}
 #yb0 i{display:block;height:100%;width:3%;background:linear-gradient(#ff5a4d,#c8121c);border-radius:20px;transition:width .25s}
 #yb0 small{display:block;margin-top:6px;font-weight:600;font-size:clamp(13px,1.6vw,17px);line-height:1.2;text-shadow:0 1px 4px #000,0 0 8px #000}
-#vin{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 82% at 50% 48%,#0000 58%,#060b1a59 100%)}#sbt{width:172px!important}
+#vin{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 82% at 50% 48%,#0000 58%,#060b1a59 100%)}#sbt{width:192px!important}
+.tme{background:#e9f1ff;border-radius:8px;padding:9px 12px 7px;color:var(--ink)!important;font-size:15px}
 /* sol üst küçük, mesajlar üstte */
 #ust{width:min(calc(100% - var(--sl) - var(--sr) - 140px),236px);gap:5px}
 #nav{padding:4px 9px 3px 5px;gap:6px;border-width:1.5px}#nav svg{width:29px;height:29px}#nav b{font-size:18px}#nav span{font-size:13px}
@@ -109,7 +118,7 @@ a{color:var(--b)}
 <div id="sur" hidden>
 <div id="ust"><div id="nav" hidden><svg id="nok" viewBox="0 0 40 40"></svg><div><b id="nt"></b><span id="ny"></span></div></div><div id="gor" hidden></div></div>
 <div id="sag2"><button id="mnb" aria-label="Haritayı büyüt"><canvas id="mini"></canvas></button><div id="cuz"><b id="par"></b><div class="cb"><svg viewBox="0 0 16 16"><path d="M2 15V2.500A1.500 1.500 0 0 1 3.500 1h5A1.500 1.500 0 0 1 10 2.500V8h.6A1.900 1.900 0 0 1 12.500 9.900V12a.8.8 0 0 0 1.600 0V6.200L12 4.100l.9-.9 2.500 2.500V12a2.100 2.100 0 0 1-4.200 0V9.900a.6.6 0 0 0-.6-.6H10V15zM3.500 2.800v3.400h5V2.800z"/></svg><div id="ykt" title="Yakıt"><i></i></div></div><div class="cb"><span id="sv"></span><div id="xpb" class="xpb" title="XP"><i></i></div></div></div><div><button id="skm" aria-label="Kamerayı değiştir"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-2.5h6L17 7h3a1.5 1.5 0 0 1 1.5 1.5V18A1.5 1.5 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V8.500A1.500 1.500 0 0 1 4 7z"/><circle cx="12" cy="13" r="3.600" fill="#10203a"/></svg></button><button id="smn" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M4 6h16v2.400H4zM4 10.800h16v2.400H4zM4 15.600h16V18H4z"/></svg></button></div>
-<div id="sbt" hidden><button id="syl">Yola dön</button><button id="shv">Hava</button><button id="sss" aria-pressed="true">Ses</button><button id="sin">Arabadan in</button><button id="shr">Oyundan çık</button></div></div>
+<div id="sbt" hidden><button id="syl">Yola dön</button><button id="shv">Hava</button><button id="sbl" aria-pressed="true">Hareket bulanıklığı</button><button id="sss" aria-pressed="true">Ses</button><button id="sin">Arabadan in</button><button id="shr">Oyundan çık</button></div></div>
 <div id="sre" hidden></div><div id="msj" hidden role="status"></div>
 <div id="hz"><b id="kmh">0</b><span>km/sa <i id="vts">1</i></span></div>
 <div id="yon"><button id="sol" aria-label="Sola"><svg viewBox="0 0 40 40"><path d="M27 7 11 20l16 13z"/></svg></button><button id="sag" aria-label="Sağa"><svg viewBox="0 0 40 40"><path d="M13 7l16 13-16 13z"/></svg></button></div>
@@ -130,6 +139,7 @@ a{color:var(--b)}
 <button class="w" id="src">Binaları bu renklerle göster</button>
 <h2>Veri kaynakları</h2>
 <p>Araç sesleri gerçek kayıttır: Iveco Daily dizel motor, motosiklet ve lastik sesleri, <a href="https://bigsoundbank.com">BigSoundBank</a> (CC0). Yol, korna, çarpma ve bildirim sesleri bilgisayarda üretildi. Kargo deposu, paketler ve rakip şirketler hayalidir.</p>
+<p>Gökyüzü fotoğrafları ve yüzey dokuları: <a href="https://polyhaven.com">Poly Haven</a> (CC0). Sokak lambası, durak, trafik ışığı, konteyner ve banklar Blender'da modellendi; durak ve trafik ışığı yerleri OpenStreetMap'ten.</p>
 <p>© OpenStreetMap katkıcıları ve Microsoft bina verisi, <a href="https://overturemaps.org">Overture Maps</a> aracılığıyla (ODbL). Bina yükseklikleri: <a href="https://github.com/zhu-xlab/GlobalBuildingAtlas">GlobalBuildingAtlas, TU Münih</a> (CC BY-NC 4.0, ticari kullanıma kapalı). Arazi: Mapzen Terrain Tiles.</p>
 </div></div>
 <script type="module" src="harita.js"></script>
