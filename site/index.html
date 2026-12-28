@@ -88,6 +88,7 @@ a{color:var(--b)}
 #yb0 div{height:clamp(9px,1.5vw,16px);border:2px solid #fff;border-radius:20px;background:#0b1220b0;overflow:hidden;box-shadow:0 0 14px #2f8cffb0}
 #yb0 i{display:block;height:100%;width:3%;background:linear-gradient(#ff5a4d,#c8121c);border-radius:20px;transition:width .25s}
 #yb0 small{display:block;margin-top:6px;font-weight:600;font-size:clamp(13px,1.6vw,17px);line-height:1.2;text-shadow:0 1px 4px #000,0 0 8px #000}
+#vin{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 82% at 50% 48%,#0000 58%,#060b1a59 100%)}#sbt{width:172px!important}
 /* sol üst küçük, mesajlar üstte */
 #ust{width:min(calc(100% - var(--sl) - var(--sr) - 140px),236px);gap:5px}
 #nav{padding:4px 9px 3px 5px;gap:6px;border-width:1.5px}#nav svg{width:29px;height:29px}#nav b{font-size:18px}#nav span{font-size:13px}
@@ -101,14 +102,14 @@ a{color:var(--b)}
 #hz{left:auto;transform:none;right:calc(var(--sr) + 104px);bottom:calc(var(--sb) + 82px)}#hz b{font-size:34px}#hz span{font-size:13px}}
 </style></head><body>
 <div id="yuk"><div id="kap" role="img" aria-label="Simülasyon Oyunu Kıraç"><div id="yb0"><div><i id="yb"></i></div><small id="yt">Harita verisi iniyor</small></div></div></div>
-<canvas id="c"></canvas><div id="et"></div>
+<canvas id="c"></canvas><div id="vin"></div><div id="et"></div>
 <div id="top"><div id="ara"><b>Kıraç</b><input id="q" type="search" placeholder="Sokak, cami, okul, park ara" autocomplete="off" aria-label="Haritada ara"></div><div id="son" hidden></div></div>
 <div id="yan"><button id="pus" aria-label="Kuzeye çevir"><svg width="26" height="26" viewBox="-13 -13 26 26"><path d="M0-11 5 0H-5z" fill="#d3222a"/><path d="M0 11 5 0H-5z" fill="#9aa6b8"/></svg></button><button id="zi" aria-label="Yaklaş">+</button><button id="zo" aria-label="Uzaklaş">−</button></div>
 <div id="joy" hidden><i></i></div><button id="kos" hidden aria-pressed="false">Koş</button>
 <div id="sur" hidden>
 <div id="ust"><div id="nav" hidden><svg id="nok" viewBox="0 0 40 40"></svg><div><b id="nt"></b><span id="ny"></span></div></div><div id="gor" hidden></div></div>
 <div id="sag2"><button id="mnb" aria-label="Haritayı büyüt"><canvas id="mini"></canvas></button><div id="cuz"><b id="par"></b><div class="cb"><svg viewBox="0 0 16 16"><path d="M2 15V2.500A1.500 1.500 0 0 1 3.500 1h5A1.500 1.500 0 0 1 10 2.500V8h.6A1.900 1.900 0 0 1 12.500 9.900V12a.8.8 0 0 0 1.600 0V6.200L12 4.100l.9-.9 2.500 2.500V12a2.100 2.100 0 0 1-4.200 0V9.900a.6.6 0 0 0-.6-.6H10V15zM3.500 2.800v3.400h5V2.800z"/></svg><div id="ykt" title="Yakıt"><i></i></div></div><div class="cb"><span id="sv"></span><div id="xpb" class="xpb" title="XP"><i></i></div></div></div><div><button id="skm" aria-label="Kamerayı değiştir"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-2.5h6L17 7h3a1.5 1.5 0 0 1 1.5 1.5V18A1.5 1.5 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V8.500A1.500 1.500 0 0 1 4 7z"/><circle cx="12" cy="13" r="3.600" fill="#10203a"/></svg></button><button id="smn" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M4 6h16v2.400H4zM4 10.800h16v2.400H4zM4 15.600h16V18H4z"/></svg></button></div>
-<div id="sbt" hidden><button id="syl">Yola dön</button><button id="sss" aria-pressed="true">Ses</button><button id="sin">Arabadan in</button><button id="shr">Oyundan çık</button></div></div>
+<div id="sbt" hidden><button id="syl">Yola dön</button><button id="shv">Hava</button><button id="sss" aria-pressed="true">Ses</button><button id="sin">Arabadan in</button><button id="shr">Oyundan çık</button></div></div>
 <div id="sre" hidden></div><div id="msj" hidden role="status"></div>
 <div id="hz"><b id="kmh">0</b><span>km/sa <i id="vts">1</i></span></div>
 <div id="yon"><button id="sol" aria-label="Sola"><svg viewBox="0 0 40 40"><path d="M27 7 11 20l16 13z"/></svg></button><button id="sag" aria-label="Sağa"><svg viewBox="0 0 40 40"><path d="M13 7l16 13-16 13z"/></svg></button></div>
@@ -122,7 +123,7 @@ a{color:var(--b)}
 <div class="gr"><b>1990</b><i class="k">2.239 kişi</i><b>2000</b><i style="width:42%">24.217 kişi</i><b>2007</b><i>63.293 kişi</i></div>
 <p>Kaynak: <a href="https://dergipark.org.tr/tr/download/article-file/671726">Esenyurt'ta nüfusun gelişimi (DergiPark, TÜİK sayımları)</a>. Belediye yılı: <a href="http://www.uctepeinsaat.com/tr/kirac.asp">Üçtepe İnşaat</a>.</p>
 <h2>Neresi gerçek, neresi temsili</h2>
-<p>Sokakların yeri ve adı, binaların çoğunun yeri ve taban şekli, arazinin eğimi gerçek veriden geliyor. Cephe renkleri, pencereler, balkonlar, çatılar, yol yüzeyindeki çatlak ve yamalar ile parklardaki ağaçların çoğu temsilidir.</p>
+<p>Sokakların yeri ve adı, binaların çoğunun yeri ve taban şekli, arazinin eğimi gerçek veriden geliyor. Cephe renkleri, pencereler, balkonlar, çatılar, yol yüzeyindeki çatlak ve yamalar ile ağaçların neredeyse hepsi temsilidir.</p>
 <p>Yola taşan binalar birkaç metre kenara çekildi ya da yola göre kesildi, oyunda rahat sürülsün diye yollar gerçeğinden biraz geniş çizildi. Bu binaların yeri ve şekli gerçeğinden biraz farklı olabilir.</p>
 <p>Uydudan ölçülen yükseklikler birkaç metre şaşabilir. Uydu ölçümü ağırlıkla 2019 tarihlidir, yeni yapılan ya da yıkılan binalar eksik olabilir.</p>
 <div class="ky"><i style="background:#1f9d57"></i><span id="k0"></span></div><div class="ky"><i style="background:#2f74d8"></i><span id="k1"></span></div><div class="ky"><i style="background:#ef8a1d"></i><span id="k2"></span></div>
