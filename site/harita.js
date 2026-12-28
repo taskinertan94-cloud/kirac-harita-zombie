@@ -285,6 +285,7 @@ let po=min(devicePixelRatio||1,2),og=.016,on2=0;function olc(dt){if(kirli<=0||dt
 const boyut=()=>{R.setSize(innerWidth,innerHeight,false);kirli=3};addEventListener('resize',boyut);boyut();
 let son=performance.now();function ciz(t){const dt=min(.05,(t-son)/1000);son=t;if(ucus){ucus.t=min(1,ucus.t+dt/.9);const k=1-(1-ucus.t)**3,{b,s}=ucus;for(const i of['x','z','a','e'])H[i]=b[i]+(s[i]-b[i])*k;H.d=b.d*(s.d/b.d)**k;if(ucus.t==1){ucus=null;sakla()}kirli=2}
 if(mod=='y')yuru(dt);if(mod=='s')surKare(dt);olc(dt);if(kirli>0){kirli--;kamera();R.render(S,cam);etiket()}requestAnimationFrame(ciz)}
-durum(98,'Hazır');kamera();R.render(S,cam);etiket();$('yuk').remove();
+durum(93,'Araçlar hazırlanıyor');kamera();R.render(S,cam);await bekle();await arabaya();if(mod=='s')surus.kam(cam,.016);kamera();R.render(S,cam);etiket();durum(100,'Hazır');
+{const k=max(0,2600-performance.now());setTimeout(()=>{$('yuk').classList.add('git');setTimeout(()=>$('yuk').remove(),550)},k+250)}
 window.__h={H,Y,gec,uc,sec,vur,yuru,joy,arabaya,surKare,get surus(){return surus},get oyun(){return oyun},enYakinYol,YOL,binaAt,bIz,bk,icinde,R,S,cam,kare(){kamera();R.shadowMap.needsUpdate=true;R.render(S,cam);etiket()},src:uS,get mod(){return mod}};
 if(!window.__dur)requestAnimationFrame(ciz);

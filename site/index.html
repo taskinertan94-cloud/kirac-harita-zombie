@@ -3,6 +3,7 @@
 <title>Kıraç 3B harita</title>
 <meta name="claude:search" content="Interactive 3D map of Kıraç, Esenyurt in Istanbul with real streets, buildings and terrain, plus a cargo delivery driving game on it. Drive a white van with gas, brake and steering buttons, follow turn-by-turn navigation and a mini map, deliver parcels on time, earn money and upgrade the van. You can also explore from above, walk the streets and search places. Also: kargo simülasyonu, araba sürme oyunu, delivery simulator, GTA-like city driving.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="preload" as="image" href="kapak.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light;--b:#0b3f91;--r:#d3222a;--ink:#10203a;--p:#fff}
@@ -78,12 +79,17 @@ a{color:var(--b)}
 #sur .bas{filter:brightness(1.5);transform:scale(.95)}
 @media(orientation:landscape){#yon button{width:104px;height:96px}#frn{width:104px}#gaz{width:92px;height:136px}#yon{gap:16px}#hz{right:auto;left:50%;transform:translateX(-50%);bottom:var(--sb)}#sag2>div:nth-child(3){position:absolute;right:140px;top:0;flex-direction:column}#sbt{position:absolute;right:194px;top:0}}
 @media(max-width:400px){#yon button{width:74px}#frn{width:72px}#gaz{width:68px}#yon,#ped{gap:8px}}
-#yuk{position:fixed;inset:0;z-index:9;background:var(--b);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:28px}
-#yuk h1{font-size:52px;line-height:1;margin:0;font-weight:800}#yuk p{margin:10px 0 22px;font-size:18px}
-#yuk div{height:8px;background:#ffffff33;border-radius:4px;max-width:420px}#yuk div i{display:block;height:100%;width:3%;background:#fff;border-radius:4px}
-#yuk small{margin-top:10px;font-size:15px}
+#yuk{position:fixed;inset:0;z-index:9;background:#1c2333;overflow:hidden;display:grid;place-items:center;transition:opacity .5s}
+#yuk.git{opacity:0;pointer-events:none}
+#yuk::before{content:"";position:absolute;inset:-40px;background:url(kapak.jpg) center/cover;filter:blur(22px) brightness(.62)}
+#kap{position:relative;width:max(100vw,min(177.7vh,118vw));aspect-ratio:1672/941;background:url(kapak.jpg) center/100% 100%}
+@media(orientation:portrait){#kap{width:100vw}}
+#yb0{position:absolute;left:50%;top:72.5%;width:min(46%,480px);transform:translateX(-50%);text-align:center;color:#fff}
+#yb0 div{height:clamp(9px,1.5vw,16px);border:2px solid #fff;border-radius:20px;background:#0b1220b0;overflow:hidden;box-shadow:0 0 14px #2f8cffb0}
+#yb0 i{display:block;height:100%;width:3%;background:linear-gradient(#ff5a4d,#c8121c);border-radius:20px;transition:width .25s}
+#yb0 small{display:block;margin-top:6px;font-weight:600;font-size:clamp(13px,1.6vw,17px);line-height:1.2;text-shadow:0 1px 4px #000,0 0 8px #000}
 </style></head><body>
-<div id="yuk"><h1>Kıraç</h1><p>Gerçek sokakları ve binalarıyla 3B harita</p><div><i id="yb"></i></div><small id="yt">Harita verisi iniyor</small></div>
+<div id="yuk"><div id="kap" role="img" aria-label="Simülasyon Oyunu Kıraç"><div id="yb0"><div><i id="yb"></i></div><small id="yt">Harita verisi iniyor</small></div></div></div>
 <canvas id="c"></canvas><div id="et"></div>
 <div id="top"><div id="ara"><b>Kıraç</b><input id="q" type="search" placeholder="Sokak, cami, okul, park ara" autocomplete="off" aria-label="Haritada ara"></div><div id="son" hidden></div></div>
 <div id="yan"><button id="pus" aria-label="Kuzeye çevir"><svg width="26" height="26" viewBox="-13 -13 26 26"><path d="M0-11 5 0H-5z" fill="#d3222a"/><path d="M0 11 5 0H-5z" fill="#9aa6b8"/></svg></button><button id="zi" aria-label="Yaklaş">+</button><button id="zo" aria-label="Uzaklaş">−</button></div>
