@@ -1,21 +1,16 @@
-1145.wav yok
-1145.mp3 Audio file with ID3 version 2.3.0, contains: MPEG ADTS, layer III, v1, 320 kbps, 48 kHz, Monaural
-1146.wav yok
-1146.mp3 Audio file with ID3 version 2.3.0, contains: MPEG ADTS, layer III, v1, 320 kbps, 48 kHz, Monaural
-1147.wav yok
-1147.mp3 Audio file with ID3 version 2.3.0, contains: MPEG ADTS, layer III, v1, 320 kbps, 48 kHz, Monaural
-0967.wav yok
-0967.mp3 Audio file with ID3 version 2.3.0
-0500.wav yok
-0500.mp3 Audio file with ID3 version 2.3.0
-2368.wav yok
-2368.mp3 Audio file with ID3 version 2.3.0, contains: MPEG ADTS, layer III, v1, 256 kbps, 48 kHz, Monaural
-2369.wav yok
-2369.mp3 Audio file with ID3 version 2.3.0, contains: MPEG ADTS, layer III, v1, 256 kbps, 48 kHz, Monaural
-2370.wav yok
-2370.mp3 Audio file with ID3 version 2.3.0, contains: MPEG ADTS, layer III, v1, 256 kbps, 48 kHz, Monaural
-2371.wav yok
-2371.mp3 Audio file with ID3 version 2.3.0, contains: MPEG ADTS, layer III, v1, 256 kbps, 48 kHz, Monaural
+2-motorcycle-passing-s0906
+75-cm3-motorcycle-acceleration-s0603
+gendarmerie-motorcycle-crossing-s2760
+motocross-circuit-s0888
+motorcycle-s0281
+scooter-passage-s0533
+starting-a-motorcycle-s0884
+0281.wav yok
+0281.mp3 Audio file with ID3 version 2.2.0, contains: MPEG ADTS, layer III, v1, 320 kbps, 44.1 kHz, Stereo
+0603.wav yok
+0603.mp3 Audio file with ID3 version 2.3.0
+0884.wav yok
+0884.mp3 Audio file with ID3 version 2.3.0
 src="/UPLOAD/mp3/2368.mp3?v=d"
 src="/UPLOAD/ogg/2368.ogg?v=d"
 src="/UPLOAD/mp3/2368.mp3?v=m"
