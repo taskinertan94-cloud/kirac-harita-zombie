@@ -36,7 +36,7 @@ const K={gun:1,para:0,yakit:1,motor:0,kasa:0,depo:0,toplam:0,puan:0,xp:0,ad:'',a
 const xpSv=n=>round(95*(n-1)**1.7),sev=()=>{let n=1;while(K.xp>=xpSv(n+1))n++;return n};
 const AY={doblo:{f:0,sv:1,n:0,a:'Dengeli, her işe uygun'},motor:{f:1200,sv:2,n:-1,a:'Çok hızlı, az yakar. Acil paketler fazla para verir'},kamyonet:{f:4500,sv:4,n:5,a:'5 fazla paket taşır, ağır yük alır. Yavaştır'}};if(!AY[K.sec]||!K.arac[K.sec])K.sec='doblo';
 const guc=()=>{A.guc=1+K.motor*.16;A.tavan=K.motor*3};guc();
-const giy=()=>{surus.giydir(K.sec,K.ad?{renk:K.sec=='motor'?'#e9ebee':'#fff',ad:K.ad,yazi:BEN}:{ozgun:K.sec=='doblo',renk:'#fff',ad:K.sec=='doblo'?'':'Kargo',yazi:BEN});surus.oturt(0)};giy();
+const giy=()=>{surus.giydir(K.sec,K.ad?{renk:K.sec=='motor'?'#e9ebee':'#fff',ad:K.ad,yazi:BEN}:{ozgun:K.sec=='doblo',renk:'#fff',ad:K.sec=='doblo'?'':'@logo',yazi:BEN});surus.oturt(0)};giy();
 const mhI=(x,z)=>{for(let i=0;i<HM.length;i++)if(c.icinde(HM[i][4],x,z))return i;return-1};
 // mahalle payı: [ben, 4 rakip]. İlk günde bölgeler rakiplerin elinde
 const pay=i=>K.pay[i]||(K.pay[i]=[0,...RAKIP.map((r,j)=>3+((i*7+j*5)%9)+(j==(i*3)%4?9:0))]),oran=i=>{const p=pay(i),t=p.reduce((a,b)=>a+b,0);return p.map(v=>v/t)},sahip=i=>{const p=pay(i);return p.indexOf(max(...p))},benim=()=>HM.filter((m,i)=>sahip(i)==0).length;
