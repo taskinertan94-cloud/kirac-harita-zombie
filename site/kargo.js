@@ -120,7 +120,7 @@ if(s!=gs){gs=s;$('gor').innerHTML=s;$('gor').hidden=!s}$('par').textContent=tl(K
 let mz=0;function mesaj(t){$('msj').textContent=t;$('msj').hidden=false;mz=3.6}
 function cin(n){const C=surus.C();if(!C||C.state!='running')return;[659,880,1175].slice(0,n+1).forEach((f,i)=>{const o=C.createOscillator(),g=C.createGain(),t=C.currentTime+i*.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(surus.N().ana);o.start(t);o.stop(t+.55)})}
 
-const TF=trafikKur({S,GR:surus.GR,GY:c.GY,surus,ag:{NX,NZ,KM},enYakinYol,yer,zeminY,rota,tut});let slT=0;TF.sollama=()=>{K.sol++;const t=performance.now();K.lig[0]+=1;xpEk(3);if(t-slT>2500){slT=t;mesaj('Solladın, +3 XP')}};
+const TF=trafikKur({S,GR:surus.GR,GY:c.GY,surus,ag:{NX,NZ,KM},enYakinYol,yer,zeminY,rota,tut});let slT=0;TF.sollama=()=>{K.sol++;const t=performance.now();K.lig[0]+=1;xpEk(3);if(t-slT>2500&&mz<=0){slT=t;mesaj('Solladın, +3 XP')}};
 
 // ---------- mini harita
 const mc=$('mini'),mx=mc.getContext('2d'),YRN=['#f7b23b','#f7b23b','#ffd166','#fff','#fff','#e8edf4','#cfd8e4'];

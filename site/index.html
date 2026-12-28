@@ -88,6 +88,17 @@ a{color:var(--b)}
 #yb0 div{height:clamp(9px,1.5vw,16px);border:2px solid #fff;border-radius:20px;background:#0b1220b0;overflow:hidden;box-shadow:0 0 14px #2f8cffb0}
 #yb0 i{display:block;height:100%;width:3%;background:linear-gradient(#ff5a4d,#c8121c);border-radius:20px;transition:width .25s}
 #yb0 small{display:block;margin-top:6px;font-weight:600;font-size:clamp(13px,1.6vw,17px);line-height:1.2;text-shadow:0 1px 4px #000,0 0 8px #000}
+/* sol üst küçük, mesajlar üstte */
+#ust{width:min(calc(100% - var(--sl) - var(--sr) - 140px),236px);gap:5px}
+#nav{padding:4px 9px 3px 5px;gap:6px;border-width:1.5px}#nav svg{width:29px;height:29px}#nav b{font-size:18px}#nav span{font-size:13px}
+#gor{padding:5px 9px 3px;font-size:13px;line-height:1.27}#gor b{font-size:13px}#gor .kr,#gor .ac{font-size:12px;padding:2px 5px 0}#gor i{margin-right:7px}
+#msj{top:calc(var(--st) + 172px);left:var(--sl);transform:none;max-width:calc(100% - var(--sl) - var(--sr) - 140px);font-size:14px;line-height:1.3;padding:7px 12px 5px;text-align:left}
+#sre{top:calc(var(--st) + 122px);left:var(--sl);transform:none;font-size:25px;padding:8px 12px 3px}
+@media(orientation:landscape){#ust{width:min(28vw,236px)}#sre{top:var(--st);left:50%;transform:translateX(-50%)}#msj{top:calc(var(--st) + 44px);left:50%;transform:translateX(-50%);max-width:min(38vw,380px);text-align:center}}
+@media(orientation:landscape) and (max-height:470px){#sur{--sb:calc(env(safe-area-inset-bottom) + 14px)}
+#sag2{width:104px;gap:5px}#mnb{width:104px;height:104px}#cuz{width:104px;padding:4px 8px 6px}#cuz b{font-size:15px}#cuz .cb{margin-top:3px}#sag2>div:nth-child(3){right:112px}#skm,#smn{width:44px;height:44px}#sbt{right:164px}
+#gaz{height:112px}#frn{height:74px}#yon button{height:84px}
+#hz{left:auto;transform:none;right:calc(var(--sr) + 104px);bottom:calc(var(--sb) + 82px)}#hz b{font-size:34px}#hz span{font-size:13px}}
 </style></head><body>
 <div id="yuk"><div id="kap" role="img" aria-label="Simülasyon Oyunu Kıraç"><div id="yb0"><div><i id="yb"></i></div><small id="yt">Harita verisi iniyor</small></div></div></div>
 <canvas id="c"></canvas><div id="et"></div>
