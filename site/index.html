@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <title>Kıraç 3B harita</title>
-<meta name="claude:search" content="Interactive 3D map of Kıraç, Esenyurt in Istanbul, with real building footprints, building heights, streets, neighbourhoods and terrain. Drag, pinch and rotate from above, or walk the streets at eye level with a joystick. Search streets, mosques, schools and parks, and tap a building for its details. Also: Kıraç 3D harita, 3B şehir modeli.">
+<meta name="claude:search" content="Interactive 3D map of Kıraç, Esenyurt in Istanbul with real streets, buildings and terrain, plus a cargo delivery driving game on it. Drive a white van with gas, brake and steering buttons, follow turn-by-turn navigation and a mini map, deliver parcels on time, earn money and upgrade the van. You can also explore from above, walk the streets and search places. Also: kargo simülasyonu, araba sürme oyunu, delivery simulator, GTA-like city driving.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
@@ -48,6 +48,29 @@ a{color:var(--b)}
 #joy i{position:absolute;left:35px;top:35px;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 1px 6px #0006}
 #kos{position:fixed;right:24px;bottom:calc(env(safe-area-inset-bottom) + 100px);width:78px;height:78px;border-radius:50%;background:#ffffff40;border:2px solid #ffffffb0;color:#fff;font-weight:800;z-index:2;touch-action:none;text-shadow:0 1px 3px #000}
 #kos[aria-pressed=true]{background:var(--r)}
+#sur{position:fixed;inset:0;z-index:3;pointer-events:none;--sl:max(14px,env(safe-area-inset-left));--sr:max(14px,env(safe-area-inset-right));--sb:calc(env(safe-area-inset-bottom) + 22px);--st:calc(env(safe-area-inset-top) + 10px)}
+#sur button{pointer-events:auto;touch-action:none;-webkit-touch-callout:none}
+#ust{position:absolute;left:var(--sl);top:var(--st);width:min(calc(100% - var(--sl) - var(--sr) - 140px),330px);display:grid;gap:7px}
+#nav{display:flex;gap:9px;align-items:center;background:var(--b);color:#fff;border-radius:8px;border:2px solid #fff;padding:7px 11px 6px 7px;box-shadow:0 2px 8px #0005}#nav svg{width:42px;height:42px;flex:none;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}#nav b{display:block;font-size:23px;font-weight:800;line-height:1.05}#nav span{font-size:15px;line-height:1.2;display:block}
+#gor{background:#fffffff0;border-radius:8px;padding:8px 11px 6px;font-size:14px;line-height:1.35;box-shadow:0 2px 8px #0004}#gor b{font-weight:800;font-size:15px}#gor span{margin-left:6px;font-weight:600;color:#fff;border-radius:3px}#gor .kr,#gor .ac{padding:3px 6px 1px;font-size:13px;background:#b45a09}#gor .ac{background:var(--r)}#gor i{font-style:normal;font-weight:600;margin-right:10px;white-space:nowrap}#gor .gec{color:var(--r)}
+#sag2{position:absolute;right:var(--sr);top:var(--st);width:128px;display:grid;gap:7px;justify-items:end}#mnb{width:128px;height:128px;border-radius:12px;border:3px solid #fff;overflow:hidden;padding:0;box-shadow:0 2px 10px #0006;background:#8fa394}#mini{width:100%;height:100%;display:block}
+#cuz{width:128px;background:#fffffff0;border-radius:8px;padding:6px 10px 8px;box-shadow:0 2px 8px #0004}#cuz b{font-weight:800;font-size:17px;display:block;line-height:1.2}#ykt{height:7px;border-radius:4px;background:#cdd5e0;overflow:hidden}#ykt i{display:block;height:100%}
+#sag2>div:nth-child(3){display:flex;gap:7px}#skm,#smn{width:46px;height:46px;border-radius:9px;background:#fffffff0;padding:0;box-shadow:0 2px 8px #0004}#skm svg,#smn svg{width:25px;fill:var(--ink);display:block;margin:auto}
+#sbt{display:grid;gap:1px;border-radius:9px;overflow:hidden;box-shadow:0 2px 12px #0006;width:148px}#sbt button{min-height:46px;padding:4px 12px 0;background:#fff;font-weight:600;font-size:15px;text-align:left}#sss[aria-pressed=false]{text-decoration:line-through;color:#7b8494}
+#msj{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:max-content;max-width:min(84%,420px);background:#10203ae8;color:#fff;font-weight:600;border-radius:8px;padding:10px 16px 8px;text-align:center}
+#hz{position:absolute;right:var(--sr);bottom:calc(var(--sb) + 138px);text-align:right;color:#fff;text-shadow:0 1px 6px #000a;line-height:1}#hz b{font-size:46px;font-weight:800;font-variant-numeric:tabular-nums}#hz span{font-size:15px;font-weight:600;margin-left:4px}#hz i{font-style:normal;background:#fff;color:var(--ink);border-radius:4px;padding:3px 7px 1px;margin-left:4px;text-shadow:none}
+#kpanel{position:fixed;inset:0;z-index:4;background:#0b1d3a99;overflow:auto;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 14px)}#kpanel>div{background:#fff;border-radius:12px;padding:20px;width:100%;max-width:430px}#kpanel h2{margin:0;font-size:34px;line-height:1.05;font-weight:800}#kpanel p{margin:8px 0 0;color:#3b4a64}
+.yl{font-size:36px;line-height:1.1;color:#f0a51e}.yl i{font-style:normal;color:#d5dbe5}.oz{list-style:none;margin:6px 0 0;padding:0}.oz li{display:flex;justify-content:space-between;padding:6px 0 4px;border-bottom:1px solid #e3e8f0}
+.cz{margin:12px 0 8px;font-size:17px}.cz b{font-weight:800}.gl{display:grid;gap:7px}.gl button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:#eef2f8;border-radius:8px;padding:9px 12px 7px;min-height:52px;font-size:14px;line-height:1.3}.gl button b{display:block;font-size:16px}.gl em{font-style:normal;font-weight:800;color:var(--b);font-size:16px;flex:none}.gl button:disabled{opacity:.55;cursor:default}
+.iki{display:flex;gap:8px;margin-top:14px}.iki button{flex:1;min-height:52px;border-radius:8px;font-weight:800;padding:4px 8px 0;background:#e3e9f3}#kbas{flex:1.7;background:var(--r);color:#fff;font-size:18px}
+#bharita{position:fixed;inset:0;z-index:5;background:#dfe5dc}#buy{width:100%;height:100%;touch-action:none;display:block}#bkp{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 10px);background:#fff;border-radius:9px;box-shadow:0 2px 8px #0004}#bnr{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 10px);min-height:44px;padding:4px 14px 0;border-radius:9px;background:#fff;font-weight:600;box-shadow:0 2px 8px #0004}
+#bk{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 14px);max-width:460px;margin:auto;background:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 2px 14px #0005}#bk b{font-size:19px;font-weight:800}#bk p{margin:2px 0 10px;color:#3b4a64}#bk button{width:100%;min-height:48px;background:var(--b);color:#fff;font-weight:800;border-radius:8px;padding-top:4px}
+#yon,#ped{position:absolute;bottom:var(--sb);display:flex;gap:12px;align-items:flex-end}#yon{left:var(--sl)}#ped{right:var(--sr)}
+#yon button{width:84px;height:92px;border-radius:16px;background:#ffffff4d;border:2px solid #ffffffc0}#yon svg{width:44px;fill:#fff;display:block;margin:auto;filter:drop-shadow(0 1px 3px #0008)}
+#ped button{color:#fff;font-weight:800;font-size:18px;border-radius:14px;border:2px solid #ffffffc0;text-shadow:0 1px 3px #000}#frn{width:84px;height:84px;background:#d3222a99}#gaz{width:76px;height:128px;background:#1d8a4a99}
+#sur .bas{filter:brightness(1.5);transform:scale(.95)}
+@media(orientation:landscape){#yon button{width:104px;height:96px}#frn{width:104px}#gaz{width:92px;height:136px}#yon{gap:16px}#hz{right:auto;left:50%;transform:translateX(-50%);bottom:var(--sb)}#sag2>div:nth-child(3){position:absolute;right:140px;top:0;flex-direction:column}#sbt{position:absolute;right:194px;top:0}}
+@media(max-width:400px){#yon button{width:74px}#frn{width:72px}#gaz{width:68px}#yon,#ped{gap:8px}}
 #yuk{position:fixed;inset:0;z-index:9;background:var(--b);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:28px}
 #yuk h1{font-size:52px;line-height:1;margin:0;font-weight:800}#yuk p{margin:10px 0 22px;font-size:18px}
 #yuk div{height:8px;background:#ffffff33;border-radius:4px;max-width:420px}#yuk div i{display:block;height:100%;width:3%;background:#fff;border-radius:4px}
@@ -58,7 +81,17 @@ a{color:var(--b)}
 <div id="top"><div id="ara"><b>Kıraç</b><input id="q" type="search" placeholder="Sokak, cami, okul, park ara" autocomplete="off" aria-label="Haritada ara"></div><div id="son" hidden></div></div>
 <div id="yan"><button id="pus" aria-label="Kuzeye çevir"><svg width="26" height="26" viewBox="-13 -13 26 26"><path d="M0-11 5 0H-5z" fill="#d3222a"/><path d="M0 11 5 0H-5z" fill="#9aa6b8"/></svg></button><button id="zi" aria-label="Yaklaş">+</button><button id="zo" aria-label="Uzaklaş">−</button></div>
 <div id="joy" hidden><i></i></div><button id="kos" hidden aria-pressed="false">Koş</button>
-<div id="alt"><div id="kart" hidden></div><div id="bar"><button id="mh" aria-pressed="true">Yukarıdan bak</button><button id="my" aria-pressed="false">Sokakta yürü</button><button id="mb">Bilgi</button></div></div>
+<div id="sur" hidden>
+<div id="ust"><div id="nav" hidden><svg id="nok" viewBox="0 0 40 40"></svg><div><b id="nt"></b><span id="ny"></span></div></div><div id="gor" hidden></div></div>
+<div id="sag2"><button id="mnb" aria-label="Haritayı büyüt"><canvas id="mini"></canvas></button><div id="cuz"><b id="par"></b><div id="ykt" title="Yakıt"><i></i></div></div><div><button id="skm" aria-label="Kamerayı değiştir"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-2.5h6L17 7h3a1.5 1.5 0 0 1 1.5 1.5V18A1.5 1.5 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V8.500A1.500 1.500 0 0 1 4 7z"/><circle cx="12" cy="13" r="3.600" fill="#10203a"/></svg></button><button id="smn" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M4 6h16v2.400H4zM4 10.800h16v2.400H4zM4 15.600h16V18H4z"/></svg></button></div>
+<div id="sbt" hidden><button id="syl">Yola dön</button><button id="sss" aria-pressed="true">Ses</button><button id="sin">Arabadan in</button><button id="shr">Oyundan çık</button></div></div>
+<div id="msj" hidden role="status"></div>
+<div id="hz"><b id="kmh">0</b><span>km/sa <i id="vts">1</i></span></div>
+<div id="yon"><button id="sol" aria-label="Sola"><svg viewBox="0 0 40 40"><path d="M27 7 11 20l16 13z"/></svg></button><button id="sag" aria-label="Sağa"><svg viewBox="0 0 40 40"><path d="M13 7l16 13-16 13z"/></svg></button></div>
+<div id="ped"><button id="frn">Fren</button><button id="gaz">Gaz</button></div></div>
+<div id="kpanel" hidden></div>
+<div id="bharita" hidden><canvas id="buy"></canvas><button id="bkp" class="x" aria-label="Haritayı kapat">×</button><button id="bnr">Araba</button><div id="bk" hidden></div></div>
+<div id="alt"><div id="kart" hidden></div><div id="bar"><button id="mh" aria-pressed="true">Harita</button><button id="my" aria-pressed="false">Yürü</button><button id="ms" aria-pressed="false">Kargo dağıt</button><button id="mb">Bilgi</button></div></div>
 <div id="bilgi" hidden><div><button class="x" aria-label="Kapat">×</button>
 <h1>Kıraç ve çevresi</h1><div class="sy" id="sy"></div>
 <h2>Kıraç nasıl büyüdü</h2><p>Kıraç 1990'da bir köydü. 1994'te belediye oldu, 2008'de Esenyurt'a katıldı.</p>
@@ -71,6 +104,7 @@ a{color:var(--b)}
 <div class="ky"><i style="background:#1f9d57"></i><span id="k0"></span></div><div class="ky"><i style="background:#2f74d8"></i><span id="k1"></span></div><div class="ky"><i style="background:#ef8a1d"></i><span id="k2"></span></div>
 <button class="w" id="src">Binaları bu renklerle göster</button>
 <h2>Veri kaynakları</h2>
+<p>Araba sesleri gerçek kayıttır: Iveco Daily dizel motor ve lastik sesleri, <a href="https://bigsoundbank.com">BigSoundBank</a> (CC0). Yol, çarpma ve bildirim sesleri bilgisayarda üretildi. Kargo deposunun yeri ve paketler oyun içindir.</p>
 <p>© OpenStreetMap katkıcıları ve Microsoft bina verisi, <a href="https://overturemaps.org">Overture Maps</a> aracılığıyla (ODbL). Bina yükseklikleri: <a href="https://github.com/zhu-xlab/GlobalBuildingAtlas">GlobalBuildingAtlas, TU Münih</a> (CC BY-NC 4.0, ticari kullanıma kapalı). Arazi: Mapzen Terrain Tiles.</p>
 </div></div>
 <script type="module" src="harita.js"></script>

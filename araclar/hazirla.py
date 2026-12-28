@@ -193,7 +193,7 @@ for s in segs:
     pts=np.array([xy(q) for q in s['geometry']['coordinates']]); d=np.r_[0,np.cumsum(np.hypot(*np.diff(pts,axis=0).T))]
     if d[-1]<1: continue
     cuts=[0,1]; br=[];tn=[]
-    link=0
+    link=0; tek=int(any(q.get('access_type')=='denied' and (q.get('when') or {}).get('heading')=='backward' and not (q.get('when') or {}).get('mode') for q in p.get('access_restrictions') or []))
     for f in p.get('road_flags') or []:
         bt=f.get('between') or [0,1]
         for v in f['values']:
@@ -214,7 +214,7 @@ for s in segs:
                 if len(run)>1:
                     z=np.round(np.array(run)*10).astype(int)
                     wd=s['w']
-                    R.append([k,nm(p) or 0,fl,int(wd*10),[*map(int,z[0]),*map(int,np.diff(z,axis=0).ravel())]])
+                    R.append([k,nm(p) or 0,fl+2*tek,int(wd*10),[*map(int,z[0]),*map(int,np.diff(z,axis=0).ravel())]])
                 run=[]
 dump('site/yollar.json',R); print('yol',len(R),'isim',len({r[1] for r in R}))
 # --- alanlar, noktalar

@@ -7,3 +7,9 @@ Kıraç, Esenyurt'un gerçek sokak, bina ve arazi verisiyle kurulmuş 3B haritas
 - `veri/`: ham veri. `.github/workflows` içindeki görevler indirir
 
 Kaynaklar: OpenStreetMap ve Microsoft (Overture Maps, ODbL), GlobalBuildingAtlas TU Münih (CC BY-NC 4.0, ticari kullanıma kapalı), Mapzen Terrain Tiles. 3B motor: three.js (MIT).
+
+## Kargo oyunu
+
+- `site/surus.js`: araba modeli, sürüş fiziği, çarpışma, kamera, ses
+- `site/kargo.js`: vardiya, paketler, yol tarifi, mini harita, büyük harita, geliştirmeler
+- `araclar/araba.py`: araba modelini ve ses kayıtlarını hazırlar (sesler BigSoundBank, CC0)
