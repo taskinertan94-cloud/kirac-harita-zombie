@@ -1,0 +1,23 @@
+name: Araba sesleri
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/sesler.yml']
+permissions:
+  contents: write
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p ses; : > ses/rapor.txt
+          for id in 1145 1146 1147 0967 0500 2368 2369 2370 2371; do
+            for e in wav mp3; do
+              if curl -fsSL -m 90 -A 'Mozilla/5.0' "https://bigsoundbank.com/UPLOAD/$e/$id.$e" -o ses/$id.$e && file ses/$id.$e | grep -qiE 'audio|MPEG|RIFF'; then echo "$id.$e $(file -b ses/$id.$e)" >> ses/rapor.txt; break; else echo "$id.$e yok" >> ses/rapor.txt; rm -f ses/$id.$e; fi
+            done
+          done
+          curl -sL -A 'Mozilla/5.0' https://bigsoundbank.com/screeching-tires-1-s2368.html | grep -oE '(href|src|data-[a-z]+)="[^"]*(mp3|wav|ogg)[^"]*"' | head -20 >> ses/rapor.txt || true
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ses && git commit -m 'Araba sesleri' && git push
